@@ -72,4 +72,4 @@ document.querySelectorAll('.language-toggle').forEach(b=>b.addEventListener('cli
 const savedLang=localStorage.getItem('aib-language');if(savedLang==='en')setSiteLanguage('en');
 
 /* Accessible scroll reveal */
-(()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('is-visible'));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});items.forEach(item=>observer.observe(item))})();
+(()=>{document.querySelectorAll('main>section:not(.hero),.visual-showcase,.about-section,.newsletter').forEach(el=>el.classList.add('reveal'));const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('is-visible'));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});items.forEach(item=>observer.observe(item))})();
