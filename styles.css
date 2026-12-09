@@ -18,8 +18,8 @@
 @media(min-width:900px){.main-nav a{transition:color .2s,transform .2s}.main-nav a:hover{transform:translateY(-2px)}}
 
 /* Owner portrait in the main site header */
-.brand-icon.brand-photo{overflow:hidden;border-radius:50%;background:#eee8dc;padding:0;flex:0 0 37px}.brand-icon.brand-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
-@media(max-width:700px){.brand-icon.brand-photo{flex-basis:33px}}
+.brand-icon.brand-photo{width:54px;height:54px;overflow:hidden;border-radius:50%;background:#eee8dc;padding:0;flex:0 0 54px}.brand-icon.brand-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+@media(max-width:700px){.brand-icon.brand-photo{width:46px;height:46px;flex-basis:46px}}
 
 /* Clear, consistent app artwork in the tool directory */
 .logo-holder{display:grid;place-items:center}.logo-holder .brand-logo{display:block;width:34px;height:34px;object-fit:contain;border-radius:9px;background:#fff;padding:3px}.tool-card-icon.logo-holder .brand-logo{width:42px;height:42px;padding:4px;border-radius:12px}.mini-icon.logo-holder .brand-logo{width:30px;height:30px;padding:3px}
