@@ -42,6 +42,34 @@ const languageDictionary={".brand span:last-child":"AI in Arabic",".main-nav a:n
   ".article-meta span:first-child":"AI Tools",
   ".article-meta span:nth-child(3)":"Quick guide",
   ".article-meta span:nth-child(5)":"4 min read","#copyArticleLink":"Copy article link"};
+
+Object.assign(languageDictionary,{
+ ".main-nav a:nth-child(7)":"Anime",
+ ".main-nav a:nth-child(8)":"Build a website",
+ ".main-nav a:nth-child(9)":"About",
+ "#anime-directory .eyebrow":"Anime discovery",
+ "#anime-directory h2":"Explore subtitled anime",
+ "#anime-directory .section-heading p":"Discover anime titles through official, licensed platforms and sources.",
+ ".anime-overlay>span":"ANIME DISCOVERY",
+ ".anime-overlay h3":"Find your next story.",
+ ".anime-overlay p":"Coming soon: reviews, recommendations, news, and anime guides.",
+ ".anime-platform:nth-child(1) small":"Official anime streaming platform; availability varies by region.",
+ ".anime-platform:nth-child(2) small":"Explore anime titles in the Netflix library.",
+ "#anime-directory .directory-note":"We do not host episodes or provide unauthorized downloads. Links lead to official platforms; subtitles and availability vary by title and region.",
+ "#website-services .eyebrow":"Website design services",
+ ".services-copy h2":"Your idea deserves<br><em>a website that fits.</em>",
+ ".services-copy p":"Responsive websites and business pages for mobile and desktop, with clear content and easy navigation.",
+ ".services-copy .button":"Request a website on WhatsApp",
+ ".service-price-card>b":"Website design starting at $35",
+ ".service-price-card small":"Final pricing depends on pages, features, and content. Hosting, domain names, and third-party services may cost extra.",
+ ".service-price-card li:nth-child(1)":"Responsive design",
+ ".service-price-card li:nth-child(2)":"Business or service presentation",
+ ".service-price-card li:nth-child(3)":"WhatsApp contact button"
+});
+
 function setSiteLanguage(lang){const english=lang==='en';document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';document.body.classList.toggle('english-mode',english);document.querySelectorAll('.language-toggle').forEach(b=>b.textContent=english?'عربي':'EN');Object.entries(languageDictionary).forEach(([selector,value])=>{const el=document.querySelector(selector);if(!el)return;if(!el.dataset.originalText)el.dataset.originalText=el.innerHTML;if(english){if(selector==='#articleSearch'||selector==='#toolSearch')el.placeholder=value;else if(selector==='.header-link'||selector.includes('button')||selector.includes('under-link'))el.textContent=value;else el.innerHTML=value}else{if(selector==='#articleSearch')el.placeholder='ابحث عن مقال أو أداة...';else if(selector==='#toolSearch')el.placeholder='ابحث عن أداة...';else el.innerHTML=el.dataset.originalText}});document.querySelectorAll('.tool-card-main small').forEach((el,i)=>{if(!el.dataset.ar)el.dataset.ar=el.textContent;const en=['Chat, writing, explanations, ideas, and coding.','Google assistant for writing, questions, and ideas.','Useful for writing, text analysis, and coding help.','Search with answers supported by source links.','Organize, summarize, and ask questions about your sources.','Create presentations, posts, and visual content.','Quick design and editing for images and social content.','Video editing and smart tools for creators.'];el.textContent=english?en[i]||el.dataset.ar:el.dataset.ar});document.querySelectorAll('.tool-card-main em').forEach(el=>{if(!el.dataset.ar)el.dataset.ar=el.textContent;el.textContent=english?(el.dataset.ar.includes('مدفوعة')?'Free and paid features':'Free plan with limits'):el.dataset.ar});document.querySelectorAll('.tool-card-main b').forEach((el)=>{});localStorage.setItem('aib-language',lang)}
 document.querySelectorAll('.language-toggle').forEach(b=>b.addEventListener('click',()=>setSiteLanguage(document.documentElement.lang==='ar'?'en':'ar')));
 const savedLang=localStorage.getItem('aib-language');if(savedLang==='en')setSiteLanguage('en');
+
+/* Accessible scroll reveal */
+(()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('is-visible'));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});items.forEach(item=>observer.observe(item))})();
