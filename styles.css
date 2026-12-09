@@ -58,3 +58,5 @@
 @media(max-width:700px){.template-grid{grid-template-columns:1fr}.template-heading{margin-top:35px}.template-card{padding:18px}.template-card pre{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.note-core,.orbit-dot{animation:none!important}.featured-card,.tool-card,.prompt-card,.guide-card,.template-card,.anime-platform,.service-price-card,.button-dark,.button-light{transition:none!important}.reveal-item{opacity:1;transform:none;transition:none}}
 \n@media(max-width:700px){.about-section{grid-template-columns:1fr;text-align:center;justify-items:center;gap:18px;padding-block:55px}.about-brand-wrap{width:112px;height:112px;border-radius:27px}.about-section p{margin-inline:auto}}\n
+/* Founder portrait — original user photo */
+.about-photo-wrap{width:190px;height:260px;border-radius:18px;overflow:hidden;background:#e9e3d9;box-shadow:0 18px 45px #24251f24;border:1px solid #e4ddd0}.about-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}.about-section{align-items:center;gap:38px}@media(max-width:700px){.about-photo-wrap{width:112px;height:158px;border-radius:14px}.about-section{gap:17px}}
