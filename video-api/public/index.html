@@ -92,7 +92,7 @@
           </div>
           <div id="imageUploadWrap" class="image-upload" hidden>
             <input id="imageInput" type="file" accept="image/png,image/jpeg">
-            <div id="imagePreview" class="image-preview"><span>＋</span><b>أضف صورة البداية</b><small>JPG أو PNG · حتى 15MB</small></div>
+            <div id="imagePreview" class="image-preview"><span>＋</span><b>أضف صورة البداية</b><small>JPG أو PNG · حتى 15MB · أبعاد 300px+</small></div>
             <button id="removeImageBtn" type="button" class="remove-image" hidden>إزالة الصورة</button>
           </div>
 
@@ -109,11 +109,11 @@
             <div><label class="field-label" for="audioInput">توجيه الصوت</label><select id="audioInput"><option value="ambient">أصوات بيئية ومؤثرات</option><option value="cinematic">موسيقى ومؤثرات سينمائية</option><option value="arabicvoice">تعليق عربي منطوق</option><option value="dialogue">حوار طبيعي</option><option value="mute">بدون توجيه صوتي خاص</option></select></div>
           </div>
           <div class="estimate">
-            <div><span>تقدير استهلاك الرصيد</span><b id="estimateUnits">حوالي 5 وحدات</b></div>
-            <small>التقدير يعتمد على المدة والدقة. قد تختلف الفاتورة حسب إعدادات المزود.</small>
+            <div><span>مراجعة التكلفة قبل التوليد</span><b id="estimateUnits">السعر حسب حساب Kling</b></div>
+            <small>لا نعرض سعراً تقديرياً غير موثّق. راجع رصيد وتسعيرة حساب Kling قبل أي توليد؛ وقد تختلف التكلفة حسب الإعدادات.</small>
           </div>
           <button id="generateBtn" class="primary-button generate-button" type="button"><span>✦ ابدأ توليد الفيديو</span><b>←</b></button>
-          <p class="cost-warning">كل عملية توليد تستهلك وحدات من حساب Kling. التقدير إرشادي؛ راجع رصيد الحساب قبل بدء أي عملية.</p>
+          <p class="cost-warning">كل عملية توليد قد تستهلك رصيداً مدفوعاً من حساب Kling. لا تبدأ قبل التأكد من التكلفة مع ولي أمرك.</p>
           <p id="generatorMessage" class="message" role="status"></p>
         </section>
 
