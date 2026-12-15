@@ -8,6 +8,16 @@
 - لوحة المحتوى: `admin.html`
 - الاستوديو الخاص لتوليد الفيديوهات: https://ai-bil-arabi-video-studio.onrender.com/
 
+## محرك إنتاج الفيديوهات
+تم تجهيز مجلد `video-production/` لإنتاج حلقات AI بالعربي محلياً باستخدام HyperFrames وFFmpeg وfaster-whisper:
+- HyperFrames للموشن جرافيك العمودي HTML/CSS/GSAP.
+- FFmpeg وffprobe للصوت والدمج والفحص.
+- faster-whisper لتفريغ التعليق الصوتي وتوليد توقيتات SRT بالعربية.
+- Remotion خيار ثانوي لمشاهد React فقط.
+- yt-dlp أداة اختيارية للمواد التي يملك الفريق حق استخدامها فقط.
+
+راجع [دليل محرك الفيديو](video-production/README.md) و[مهارة إنتاج AI بالعربي](.agents/skills/ai-arabi-video-production/SKILL.md). لا يوجد نشر تلقائي للفيديوهات.
+
 ## استوديو الفيديو الخاص
 تمت إضافة خدمة مستقلة باسم **AI بالعربي — Private Video Studio**:
 - توليد فيديو من النص عبر Kling 4.0.
