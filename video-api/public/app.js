@@ -118,6 +118,7 @@
       if (data.authenticated) {
         showStudio();
         loadHistory();
+        loadSocialLinks();
         const saved = state.history[0] && state.history[0].id;
         const fallback = localStorage.getItem("ai-bil-arabi-last-task");
         if (saved || fallback) await openProject(saved || fallback);
@@ -141,6 +142,7 @@
       setMessage("loginMessage", "");
       showStudio();
       loadHistory();
+      loadSocialLinks();
       if (state.history[0]) await openProject(state.history[0].id);
     } catch (error) {
       setMessage("loginMessage", error.message);
@@ -159,6 +161,82 @@
     stopPolling();
     state.taskId = "";
     showLogin("تم تسجيل الخروج.");
+  });
+
+
+  const SOCIAL_KEY = "ai-bil-arabi-social-links-v1";
+  function loadSocialLinks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SOCIAL_KEY) || "{}");
+      $("instagramUrl").value = saved.instagram || "";
+      $("tiktokUrl").value = saved.tiktok || "";
+      $("youtubeUrl").value = saved.youtube || "";
+    } catch {}
+  }
+  function validSocialUrl(value) {
+    if (!value.trim()) return true;
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "https:" && ["instagram.com", "www.instagram.com", "tiktok.com", "www.tiktok.com", "youtube.com", "www.youtube.com", "youtu.be"].includes(url.hostname);
+    } catch { return false; }
+  }
+  $("saveSocialBtn").addEventListener("click", () => {
+    const links = {
+      instagram: $("instagramUrl").value.trim(),
+      tiktok: $("tiktokUrl").value.trim(),
+      youtube: $("youtubeUrl").value.trim()
+    };
+    if (!Object.values(links).every(validSocialUrl)) {
+      $("socialSaveMessage").textContent = "تأكد من الروابط؛ استخدم روابط Instagram وTikTok وYouTube فقط.";
+      return;
+    }
+    try {
+      localStorage.setItem(SOCIAL_KEY, JSON.stringify(links));
+      $("socialSaveMessage").textContent = "تم حفظ الروابط على هذا الجهاز.";
+    } catch {
+      $("socialSaveMessage").textContent = "تعذّر الحفظ في هذا المتصفح.";
+    }
+  });
+
+  $("makeCaptionBtn").addEventListener("click", () => {
+    const source = $("promptInput").value.trim();
+    if (!source) {
+      $("socialCaption").value = "فكرة جديدة تتحول إلى مشهد بصري بالذكاء الاصطناعي. ✨";
+      return;
+    }
+    const clean = source.replace(/\\s+/g, " ").slice(0, 240);
+    $("socialCaption").value = "من فكرة إلى مشهد… ✨\\n" + clean + "\\nما رأيكم بالنتيجة؟";
+  });
+  $("copyCaptionBtn").addEventListener("click", async () => {
+    const caption = [$("socialCaption").value.trim(), $("socialHashtags").value.trim()].filter(Boolean).join("\\n\\n");
+    if (!caption) {
+      $("socialSaveMessage").textContent = "اكتب وصف المنشور أولاً.";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(caption);
+      $("socialSaveMessage").textContent = "تم نسخ الوصف والهاشتاغات.";
+    } catch {
+      $("socialCaption").focus();
+      $("socialCaption").select();
+      $("socialSaveMessage").textContent = "حدّد النص وانسخه يدوياً.";
+    }
+  });
+
+  $("promptSearch").addEventListener("input", () => {
+    const term = $("promptSearch").value.trim().toLocaleLowerCase();
+    document.querySelectorAll(".idea-chip").forEach(button => {
+      const haystack = (button.textContent + " " + button.dataset.idea).toLocaleLowerCase();
+      button.hidden = !haystack.includes(term);
+    });
+  });
+  $("randomPromptBtn").addEventListener("click", () => {
+    const choices = Array.from(document.querySelectorAll(".idea-chip")).filter(button => !button.hidden);
+    if (!choices.length) return;
+    const choice = choices[Math.floor(Math.random() * choices.length)];
+    $("promptInput").value = choice.dataset.idea || "";
+    $("promptCount").textContent = $("promptInput").value.length + " / 4000";
+    $("promptInput").focus();
   });
 
   function unitRate() {
