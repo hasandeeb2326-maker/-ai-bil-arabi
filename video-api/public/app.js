@@ -204,11 +204,12 @@
       $("socialCaption").value = "فكرة جديدة تتحول إلى مشهد بصري بالذكاء الاصطناعي. ✨";
       return;
     }
-    const clean = source.replace(/\\s+/g, " ").slice(0, 240);
-    $("socialCaption").value = "من فكرة إلى مشهد… ✨\\n" + clean + "\\nما رأيكم بالنتيجة؟";
+    const clean = source.replace(/\s+/g, " ").slice(0, 240);
+    $("socialCaption").value = "من فكرة إلى مشهد… ✨\n" + clean + "\nما رأيكم بالنتيجة؟";
   });
+
   $("copyCaptionBtn").addEventListener("click", async () => {
-    const caption = [$("socialCaption").value.trim(), $("socialHashtags").value.trim()].filter(Boolean).join("\\n\\n");
+    const caption = [$("socialCaption").value.trim(), $("socialHashtags").value.trim()].filter(Boolean).join("\n\n");
     if (!caption) {
       $("socialSaveMessage").textContent = "اكتب وصف المنشور أولاً.";
       return;
@@ -217,44 +218,26 @@
       await navigator.clipboard.writeText(caption);
       $("socialSaveMessage").textContent = "تم نسخ الوصف والهاشتاغات.";
     } catch {
-      $("socialCaption").focus();
-      $("socialCaption").select();
-      $("socialSaveMessage").textContent = "حدّد النص وانسخه يدوياً.";
+      const fallback = document.createElement("textarea");
+      fallback.value = caption;
+      fallback.setAttribute("readonly", "");
+      fallback.style.position = "fixed";
+      fallback.style.opacity = "0";
+      document.body.appendChild(fallback);
+      fallback.select();
+      const copied = document.execCommand("copy");
+      fallback.remove();
+      $("socialSaveMessage").textContent = copied ? "تم نسخ الوصف والهاشتاغات." : "تعذّر النسخ تلقائياً؛ حدّد النص وانسخه يدوياً.";
     }
   });
 
-  $("promptSearch").addEventListener("input", () => {
-    const term = $("promptSearch").value.trim().toLocaleLowerCase();
-    document.querySelectorAll(".idea-chip").forEach(button => {
-      const haystack = (button.textContent + " " + button.dataset.idea).toLocaleLowerCase();
-      button.hidden = !haystack.includes(term);
-    });
-  });
-  $("randomPromptBtn").addEventListener("click", () => {
-    const choices = Array.from(document.querySelectorAll(".idea-chip")).filter(button => !button.hidden);
-    if (!choices.length) return;
-    const choice = choices[Math.floor(Math.random() * choices.length)];
-    $("promptInput").value = choice.dataset.idea || "";
-    $("promptCount").textContent = $("promptInput").value.length + " / 4000";
-    $("promptInput").focus();
-  });
-
-  function unitRate() {
-    const resolution = $("resolutionInput").value;
-    const base = resolution === "4k" ? 3.5 : resolution === "1080p" ? 1.5 : 1;
-    const hdr = $("dynamicRangeInput").value === "hdr" ? (resolution === "4k" ? 0.5 : 0.3) : 0;
-    return base + hdr;
-  }
-
-  function updateEstimate() {
+  function updateResolutionRules() {
     const resolution = $("resolutionInput").value;
     const hdrOption = Array.from($("dynamicRangeInput").options).find(option => option.value === "hdr");
     if (hdrOption) hdrOption.disabled = resolution === "720p";
     if (resolution === "720p" && $("dynamicRangeInput").value === "hdr") $("dynamicRangeInput").value = "sdr";
-    const units = Number($("durationInput").value) * unitRate();
-    $("estimateUnits").textContent = "حوالي " + (Number.isInteger(units) ? units : units.toFixed(1)) + " وحدة";
   }
-  ["durationInput", "resolutionInput", "dynamicRangeInput"].forEach(id => $(id).addEventListener("change", updateEstimate));
+  $("resolutionInput").addEventListener("change", updateResolutionRules);
 
   $("promptInput").addEventListener("input", () => {
     $("promptCount").textContent = $("promptInput").value.length + " / 4000";
@@ -298,13 +281,27 @@
     }
     const reader = new FileReader();
     reader.onload = () => {
-      state.imageData = String(reader.result || "");
-      $("imagePreview").textContent = "";
+      const dataUrl = String(reader.result || "");
       const image = document.createElement("img");
-      image.src = state.imageData;
       image.alt = "معاينة صورة البداية";
-      $("imagePreview").appendChild(image);
-      $("removeImageBtn").hidden = false;
+      image.onload = () => {
+        const ratio = image.naturalWidth / image.naturalHeight;
+        if (image.naturalWidth < 300 || image.naturalHeight < 300 || ratio < 0.4 || ratio > 2.5) {
+          state.imageData = "";
+          event.target.value = "";
+          $("imagePreview").innerHTML = "<span>!</span><b>الصورة تحتاج إلى أبعاد لا تقل عن 300px ونسبة بين 2:5 و5:2.</b>";
+          return;
+        }
+        state.imageData = dataUrl;
+        $("imagePreview").textContent = "";
+        $("imagePreview").appendChild(image);
+        $("removeImageBtn").hidden = false;
+      };
+      image.onerror = () => {
+        state.imageData = "";
+        $("imagePreview").innerHTML = "<span>!</span><b>تعذّر فتح الصورة؛ جرّب ملف JPG أو PNG آخر.</b>";
+      };
+      image.src = dataUrl;
     };
     reader.onerror = () => {
       $("imagePreview").innerHTML = "<span>!</span><b>تعذّر قراءة الصورة</b>";
@@ -430,8 +427,7 @@
     const duration = Number($("durationInput").value);
     const resolution = $("resolutionInput").value;
     const dynamicRange = $("dynamicRangeInput").value;
-    const units = duration * unitRate();
-    const approved = window.confirm("التقدير نحو " + units + " وحدة Kling لفيديو " + duration + " ثانية بدقة " + resolution + (dynamicRange === "hdr" ? " مع HDR" : "") + ". قد تختلف الفاتورة النهائية. راجع الرصيد مع ولي أمرك. هل تريد المتابعة؟");
+    const approved = window.confirm("تنبيه: توليد الفيديو يستهلك رصيداً من حساب Kling، والسعر النهائي يعتمد على تسعيرة حسابك وإعداداتك. لا يعرض هذا الموقع سعراً رسمياً مؤكداً. تأكد من الرصيد والتكلفة بمساعدة ولي أمرك قبل المتابعة.\n\nالفيديو: " + duration + " ثانية · " + resolution + (dynamicRange === "hdr" ? " · HDR" : " · SDR") + ".\nهل تريد المتابعة؟");
     if (!approved) return;
 
     state.busy = true;
@@ -475,6 +471,6 @@
   $("generateBtn").addEventListener("click", generate);
   $("refreshTaskBtn").addEventListener("click", refreshTask);
 
-  updateEstimate();
+  updateResolutionRules();
   checkSession();
 })();
