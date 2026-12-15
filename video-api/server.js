@@ -149,7 +149,7 @@ function serveStatic(urlPath, res) {
       "Content-Type": contentType(filePath),
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Cache-Control": filePath.endsWith(".html") ? "no-store" : "public, max-age=3600"
+      "Cache-Control": "no-cache, must-revalidate"
     });
     res.end(buffer);
   });
@@ -239,7 +239,6 @@ async function handle(req, res) {
       duration,
       resolution,
       dynamic_range: dynamicRange,
-      audio: "native"
     };
     if (!body.imageData) settings.aspect_ratio = aspectRatio;
     const payload = {
