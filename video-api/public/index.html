@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="استوديو خاص لتوليد الفيديوهات بالذكاء الاصطناعي — AI بالعربي">
+  <title>AI Video Studio — AI بالعربي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AI بالعربي">
+      <span class="brand-mark">✳</span>
+      <span>AI <b>بالعربي</b><small>PRIVATE VIDEO STUDIO</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="private-label"><i></i> مساحة خاصة</span>
+      <button id="logoutBtn" class="logout" hidden>تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="loginView" class="login-wrap">
+      <div class="login-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core-mark">AI<span>✳</span></div>
+        <div class="orbit-label label-a">IDEA</div><div class="orbit-label label-b">MOTION</div><div class="orbit-label label-c">CINEMA</div>
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow">YOUR PRIVATE CREATIVE SPACE</span>
+        <h1>كل فكرة،<br><em>إلها مشهد.</em></h1>
+        <p>استوديوك الخاص لتوليد الفيديوهات بالذكاء الاصطناعي. سجّل الدخول بكلمة مرور المالك للبدء.</p>
+        <form id="loginForm" class="login-form">
+          <label for="passwordInput">كلمة مرور الاستوديو</label>
+          <div class="password-wrap"><input id="passwordInput" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور"><button type="button" id="togglePassword" aria-label="إظهار كلمة المرور">◉</button></div>
+          <button class="primary-button" type="submit"><span>دخول إلى الاستوديو</span><b>←</b></button>
+          <p id="loginMessage" class="message" role="status"></p>
+        </form>
+        <div class="login-foot"><span>🔒 لا يوجد تسجيل عام أو حسابات للزوار.</span><span>جلسة خاصة ومحمية.</span></div>
+      </div>
+    </section>
+
+    <section id="studioView" hidden>
+      <div class="hero">
+        <div>
+          <span class="eyebrow"><i></i> AI VIDEO GENERATION · KLING 4.0</span>
+          <h1>من وصفك،<br><em>إلى فيديو حقيقي.</em></h1>
+          <p>أنشئ مشاهد سينمائية من النص أو حرّك صورة ثابتة. اختر المدة والمقاس، ثم تابع التوليد حتى يصبح الفيديو جاهزاً.</p>
+        </div>
+        <div class="hero-stamp"><span>4.0</span><small>VIDEO ENGINE</small><i>✳</i></div>
+      </div>
+
+      <div id="providerNotice" class="notice" hidden>
+        <span class="notice-icon">ⓘ</span>
+        <div><b>المحرك يحتاج إلى إعداد المفتاح السري</b><p>واجهة الاستوديو جاهزة، لكن التوليد لن يبدأ قبل إضافة KLING_API_KEY إلى إعدادات الخادم. لا تضع المفتاح في هذه الصفحة.</p></div>
+      </div>
+
+      <div class="studio-grid">
+        <section class="panel generator-panel">
+          <div class="panel-head"><div><span class="eyebrow">CREATE A VIDEO</span><h2>مشروع جديد</h2></div><span class="step-badge">01 — CREATE</span></div>
+
+          <div class="mode-switch" role="tablist" aria-label="طريقة التوليد">
+            <button class="mode-button active" type="button" data-mode="text" role="tab" aria-selected="true"><span>✧</span> من نص</button>
+            <button class="mode-button" type="button" data-mode="image" role="tab" aria-selected="false"><span>▧</span> من صورة</button>
+          </div>
+
+          <label class="field-label" for="promptInput">وصف الفيديو</label>
+          <textarea id="promptInput" maxlength="2500" rows="6" placeholder="مثال: لقطة سينمائية لمدينة بيروت عند الغروب، انعكاس الأضواء على الشارع بعد المطر، حركة كاميرا بطيئة للأمام، تفاصيل واقعية وإضاءة ذهبية..." required></textarea>
+          <div class="field-foot"><span>اكتب المشهد والحركة والإضاءة وحركة الكاميرا.</span><span id="promptCount">0 / 2500</span></div>
+
+          <div id="imageUploadWrap" class="image-upload" hidden>
+            <input id="imageInput" type="file" accept="image/png,image/jpeg">
+            <div id="imagePreview" class="image-preview"><span>＋</span><b>أضف صورة البداية</b><small>JPG أو PNG · حتى 15MB</small></div>
+            <button id="removeImageBtn" type="button" class="remove-image" hidden>إزالة الصورة</button>
+          </div>
+
+          <div class="settings-grid">
+            <div><label class="field-label" for="durationInput">مدة الفيديو</label><select id="durationInput"><option value="5" selected>5 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="15">15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option></select></div>
+            <div><label class="field-label" for="resolutionInput">الجودة</label><select id="resolutionInput"><option value="720p" selected>HD · 720p</option><option value="1080p">Full HD · 1080p</option></select></div>
+            <div id="ratioWrap"><label class="field-label" for="ratioInput">مقاس الفيديو</label><select id="ratioInput"><option value="9:16" selected>عمودي · 9:16</option><option value="16:9">أفقي · 16:9</option><option value="1:1">مربع · 1:1</option><option value="21:9">سينمائي · 21:9</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></div>
+          </div>
+
+          <div class="estimate">
+            <div><span>تقدير استهلاك الرصيد</span><b id="estimateUnits">حوالي 5 وحدات</b></div>
+            <small>التقدير يعتمد على المدة والدقة. قد تختلف الفاتورة حسب إعدادات المزود.</small>
+          </div>
+          <button id="generateBtn" class="primary-button generate-button" type="button"><span>✦ ابدأ توليد الفيديو</span><b>←</b></button>
+          <p class="cost-warning">تنبيه: كل عملية توليد تستهلك رصيداً من حساب مزود الفيديو. راجع التقدير قبل البدء.</p>
+          <p id="generatorMessage" class="message" role="status"></p>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-head"><div><span class="eyebrow">RENDER MONITOR</span><h2>نتيجة التوليد</h2></div><span id="statusPill" class="status-pill idle">بانتظار مشروع</span></div>
+          <div id="emptyResult" class="empty-result">
+            <div class="empty-art"><div class="empty-frame"><span>✳</span><i></i><b></b></div></div>
+            <h3>مساحة المشهد التالي</h3>
+            <p>بعد بدء التوليد، ستظهر هنا حالة المهمة ومعاينة الفيديو ورابط حفظه.</p>
+          </div>
+          <div id="taskResult" class="task-result" hidden>
+            <div class="task-meta"><span id="taskIdLabel"></span><button id="refreshTaskBtn" type="button" class="refresh-button">تحديث الحالة ↻</button></div>
+            <div id="taskProgress" class="task-progress"><span></span></div>
+            <p id="taskMessage" class="task-message" aria-live="polite"></p>
+            <video id="resultVideo" controls playsinline hidden></video>
+            <a id="downloadLink" class="download-link" hidden target="_blank" rel="noopener">فتح الفيديو الناتج ↗</a>
+          </div>
+          <div class="result-foot"><span><i></i> اتصال مباشر بمحرك Kling</span><span>مخرجات الفيديو مؤقتة لدى المزود؛ احفظها عند اكتمالها.</span></div>
+        </section>
+      </div>
+
+      <section class="workflow">
+        <div><span class="eyebrow">YOUR PRODUCTION FLOW</span><h2>من الفكرة إلى اللقطة.</h2></div>
+        <div class="workflow-list"><span><b>01</b> اكتب الوصف</span><i>→</i><span><b>02</b> اختر الإعدادات</span><i>→</i><span><b>03</b> ولّد المشهد</span><i>→</i><span><b>04</b> احفظ النتيجة</span></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer"><span>AI بالعربي · PRIVATE AI VIDEO STUDIO</span><span>اصنع شيئاً يستحق أن يُشاهَد.</span></footer>
+</body>
+</html>
