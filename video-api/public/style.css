@@ -18,3 +18,26 @@
 .history-title{font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .history-item small{flex:none;color:#8090a4;font-size:8px}
 @media(max-width:640px){.idea-library{padding:10px}.idea-library-head{align-items:flex-start;flex-direction:column;gap:2px}.idea-chip{font-size:8px;padding:6px 9px}.creative-grid{grid-template-columns:1fr 1fr;gap:0 7px;padding:9px}.creative-grid select{font-size:9px}.history-heading{align-items:flex-start;flex-direction:column;gap:2px}.history-item{padding:8px}.history-title{max-width:65%}}
+
+
+.prompt-tools{display:flex;gap:8px;margin:10px 0;align-items:center}
+.prompt-tools input,.social-grid input,.caption-builder input,.caption-builder textarea{width:100%;border:1px solid #314158;background:#0b121c;color:#f0f1f4;border-radius:9px;outline:0;padding:10px 12px;font:inherit;font-size:10px}
+.prompt-tools input{flex:1;min-width:0}
+.secondary-button{border:1px solid #59617d;background:linear-gradient(120deg,#a89cff17,#d8b77e12);color:#e3ddf4;border-radius:9px;padding:10px 13px;font:600 9px "IBM Plex Sans Arabic";white-space:nowrap;cursor:pointer;transition:.2s}
+.secondary-button:hover{border-color:#d8b77e99;transform:translateY(-1px)}
+.idea-chip[hidden]{display:none}
+.social-panel{margin-top:25px;padding:24px}
+.social-intro,.social-note{font-size:10px;line-height:1.9;color:#96a3b5}
+.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.social-grid label span{display:block;font-size:10px;color:#d8c9a8;margin-bottom:7px}
+.social-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.social-save-message{font-size:9px;color:#9cddbd}
+.caption-builder{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:16px}
+.caption-builder .field-label{display:block;margin:0 0 7px}
+.caption-builder textarea{resize:vertical;min-height:85px;line-height:1.8}
+.compact-button{width:auto;margin:0;padding:10px 14px;font-size:9px}
+.platform-shortcuts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.platform-shortcuts a{color:#d8c89f;text-decoration:none;border:1px solid #5a513d;border-radius:8px;padding:9px 12px;font-size:9px;background:#d8b77e0c}
+.platform-shortcuts a:hover{background:#d8b77e1b;border-color:#d8b77e99}
+.social-note{border-top:1px solid #ffffff12;margin:16px 0 0;padding-top:12px;color:#7f8da0}
+@media(max-width:640px){.prompt-tools{align-items:stretch;flex-direction:column}.prompt-tools .secondary-button{width:100%}.social-panel{padding:16px}.social-grid{grid-template-columns:1fr}.caption-builder{grid-template-columns:1fr}.compact-button{width:100%}}
