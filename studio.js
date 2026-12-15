@@ -51,7 +51,7 @@ function renderScene(scene,sceneIndex,localTime,globalTime,alpha=1){
  titleLines.forEach((line,i)=>{const y=contentY-totalTitleH/2+(i+.78)*lineH+(1-ease)*65;ctx.fillStyle=T.text;ctx.fillText(line,alignX,y)});
  ctx.shadowBlur=0;ctx.font='500 '+Math.round(Math.min(W,H)*.029)+'px "IBM Plex Sans Arabic",sans-serif';ctx.fillStyle=T.muted;
  const bodyLines=wrapText(scene.body||'',W*.76,'500 '+Math.round(Math.min(W,H)*.029)+'px "IBM Plex Sans Arabic",sans-serif');
- bodyLines.slice(0,4).forEach((line,i)=>ctx.fillText(line,W/2,H*(scene.layout==='quote'?.66:.64)+i*Math.min(W,H)*.045+(1-ease)*24));
+ bodyLines.slice(0,4).forEach((line,i)=>ctx.fillText(line,W/2,H*(scene.layout==='quote' ? .66 : .64)+i*Math.min(W,H)*.045+(1-ease)*24));
  const lineY=H*.82;ctx.fillStyle=T.accent+'66';roundedRect(W*.16,lineY,W*.68,Math.max(2,W*.003),4);
  ctx.fillStyle=T.accent;roundedRect(W*.16,lineY,W*.68*Math.min(1,p),Math.max(3,W*.004),4);
  ctx.font='600 '+Math.round(small*.82)+'px Alexandria,sans-serif';ctx.fillStyle='#ffffffa0';ctx.textAlign='left';ctx.direction='ltr';ctx.fillText('AI  /  '+String(sceneIndex+1).padStart(2,'0'),W*.16,H*.88);
