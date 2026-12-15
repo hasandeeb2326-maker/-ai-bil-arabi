@@ -148,8 +148,12 @@ function serveStatic(urlPath, res) {
     res.writeHead(200, {
       "Content-Type": contentType(filePath),
       "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Robots-Tag": "noindex, nofollow, noarchive",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Cache-Control": "no-cache, must-revalidate"
+      "Content-Security-Policy": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src https: blob:; connect-src 'self'",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      "Cache-Control": filePath.endsWith(".html") ? "no-store" : "no-cache, must-revalidate"
     });
     res.end(buffer);
   });
