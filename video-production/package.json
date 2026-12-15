@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx --yes hyperframes@0.9.25 preview",
-    "check": "npx --yes hyperframes@0.9.25 check",
-    "render": "npx --yes hyperframes@0.9.25 render"
+    "dev": "npx --yes hyperframes@0.10.46 preview",
+    "check": "npx --yes hyperframes@0.10.46 check --json",
+    "render": "npx --yes hyperframes@0.10.46 render"
   }
 }
