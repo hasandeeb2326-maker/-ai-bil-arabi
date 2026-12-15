@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1018">
+<meta name="description" content="استوديو AI بالعربي لصناعة فيديوهات موشن جرافيك وتحريرها وتصديرها.">
+<title>Creative Studio — AI بالعربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="studio-topbar">
+  <a class="studio-brand" href="index.html"><span class="brand-symbol">✳</span><span>AI <b>بالعربي</b><small>CREATIVE STUDIO</small></span></a>
+  <nav><a href="index.html">الرئيسية</a><a class="active" href="#workspace">استوديو الفيديو</a><a href="#ideas">مختبر الأفكار</a></nav>
+  <div class="top-actions"><span class="local-status"><i></i> محرّك التصدير المحلي</span><a class="back-link" href="index.html">العودة للموقع ↗</a></div>
+</header>
+
+<main class="studio-shell">
+<section class="studio-intro">
+  <div><span class="eyebrow"><i></i> CREATIVE PRODUCTION WORKSPACE</span>
+  <h1>من فكرة صغيرة،<br><em>إلى فيديو يستحق المشاهدة.</em></h1>
+  <p>اكتب رسالتك، رتّب المشاهد، أضف صورك وصوتك، وشاهد الأنيميشن قبل تصدير الفيديو.</p></div>
+  <div class="intro-mark"><span>AI</span><b>IDEA → STORY → MOTION → VIDEO</b></div>
+</section>
+
+<section class="idea-strip" id="ideas">
+  <div class="idea-icon">✦</div><div class="idea-copy"><span>IDEA SPARK · فكرة اليوم</span><h2 id="dailyIdeaTitle">حوّل معلومة صعبة إلى قصة بصرية قصيرة</h2><p id="dailyIdeaDesc">فيديو موشن جرافيك يبدأ بسؤال، يشرح الفكرة بثلاث لقطات، وينتهي بخلاصة سهلة المشاركة.</p></div>
+  <button id="useIdeaBtn" class="outline-button">استخدم الفكرة في الاستوديو <span>←</span></button>
+</section>
+
+<section class="workspace" id="workspace">
+  <aside class="control-panel">
+    <div class="panel-heading"><div><span class="eyebrow">PROJECT SETUP</span><h2>إعداد المشروع</h2></div><span class="step-count">01 / 04</span></div>
+    <label class="field-label" for="projectName">اسم الفيديو</label><input id="projectName" class="text-field" value="فكرة تستحق أن تُروى">
+    <div class="two-fields">
+      <div><label class="field-label" for="videoFormat">مقاس الفيديو</label><select id="videoFormat" class="text-field"><option value="vertical">عمودي · 9:16</option><option value="horizontal">أفقي · 16:9</option><option value="square">مربع · 1:1</option></select></div>
+      <div><label class="field-label" for="visualStyle">الهوية البصرية</label><select id="visualStyle" class="text-field"><option value="noir">Noir Motion</option><option value="editorial">Editorial Luxe</option><option value="electric">Electric Tech</option></select></div>
+    </div>
+    <div class="section-rule"></div>
+    <div class="panel-heading compact"><div><span class="eyebrow">STORYBOARD</span><h3>المشاهد</h3></div><button id="addSceneBtn" class="tiny-add">＋ مشهد</button></div>
+    <div id="sceneList" class="scene-list"></div>
+    <div class="section-rule"></div>
+    <div class="panel-heading compact"><div><span class="eyebrow">SCENE CONTENT</span><h3>تحرير المشهد</h3></div></div>
+    <label class="field-label" for="sceneEyebrow">السطر الصغير</label><input id="sceneEyebrow" class="text-field" maxlength="54" placeholder="مثلاً: اكتشف الفكرة">
+    <label class="field-label" for="sceneTitle">العنوان الرئيسي</label><textarea id="sceneTitle" class="text-field title-input" rows="2" maxlength="100" placeholder="اكتب عنوان المشهد"></textarea>
+    <label class="field-label" for="sceneBody">النص التوضيحي</label><textarea id="sceneBody" class="text-field" rows="3" maxlength="240" placeholder="اكتب وصفاً قصيراً وواضحاً"></textarea>
+    <div class="two-fields">
+      <div><label class="field-label" for="sceneDuration">مدة المشهد</label><select id="sceneDuration" class="text-field"><option value="4">4 ثوانٍ</option><option value="5" selected>5 ثوانٍ</option><option value="6">6 ثوانٍ</option><option value="7">7 ثوانٍ</option><option value="8">8 ثوانٍ</option></select></div>
+      <div><label class="field-label" for="sceneLayout">التكوين</label><select id="sceneLayout" class="text-field"><option value="center">مركزي</option><option value="left">عنوان جانبي</option><option value="quote">اقتباس</option></select></div>
+    </div>
+    <label class="field-label" for="sceneImage">صورة خلفية للمشهد (اختياري)</label><input id="sceneImage" class="file-field" type="file" accept="image/png,image/jpeg,image/webp">
+    <div class="file-note">استخدم صوراً تملك حق استخدامها. ستظهر كخلفية مع طبقة تباين للنص.</div>
+    <div class="scene-buttons"><button id="duplicateSceneBtn" class="soft-button">نسخ المشهد</button><button id="deleteSceneBtn" class="danger-button">حذف</button></div>
+    <div class="section-rule"></div>
+    <div class="panel-heading compact"><div><span class="eyebrow">SOUND DESIGN</span><h3>الصوت والموسيقى</h3></div></div>
+    <label class="field-label" for="audioFile">أضف تعليقك الصوتي أو موسيقى مرخّصة</label><input id="audioFile" class="file-field" type="file" accept="audio/*">
+    <div id="audioStatus" class="file-note">لا يوجد ملف صوتي مضاف.</div>
+    <button id="removeAudioBtn" class="text-button">إزالة الصوت</button>
+  </aside>
+
+  <section class="preview-panel">
+    <div class="preview-toolbar"><div><span class="eyebrow">LIVE CANVAS</span><b>معاينة الفيديو</b></div><div class="preview-actions"><span id="previewResolution">1080 × 1920</span><button id="restartPreviewBtn" class="icon-button" title="إعادة المعاينة">↺</button><button id="playPreviewBtn" class="play-button"><span>▶</span> تشغيل</button></div></div>
+    <div class="canvas-stage"><div class="canvas-frame" id="canvasFrame"><canvas id="videoCanvas" width="1080" height="1920"></canvas><div class="canvas-watermark">AI بالعربي · CREATIVE STUDIO</div></div></div>
+    <div class="timeline-panel">
+      <div class="timeline-head"><div><span class="eyebrow">SEQUENCE</span><b>تسلسل المشاهد</b></div><span id="totalDuration">00:20</span></div>
+      <div class="timeline-track" id="timelineTrack"></div>
+      <div class="timeline-foot"><span><i class="dot purple"></i> حركة وانتقالات</span><span><i class="dot gold"></i> نصوص ورسوم</span><span id="playbackTime">00:00 / 00:20</span></div>
+    </div>
+    <div class="export-panel">
+      <div><span class="eyebrow">FINAL RENDER</span><h3>جاهز لإنتاج الفيديو؟</h3><p id="exportHint">سيتم تسجيل الحركة من الـ Canvas وإضافة الصوت المرفوع إن وجد.</p></div>
+      <div class="export-controls"><button id="exportBtn" class="export-button"><span>✦</span> تصدير الفيديو</button><div id="exportProgressWrap" class="progress-wrap" hidden><div class="progress-label"><span id="exportStatus">يتم تجهيز الفيديو...</span><b id="progressPercent">0%</b></div><div class="progress-bar"><i id="progressBar"></i></div></div><a id="downloadVideo" class="download-button" hidden download>تنزيل الفيديو النهائي ↓</a></div>
+    </div>
+    <div class="render-disclaimer"><span>ⓘ</span><p>التصدير يتم على جهازك. الصيغة تعتمد على دعم المتصفح: MP4 إذا كان مدعوماً، وإلا WebM. لا يتم رفع ملفاتك إلى خادم.</p></div>
+  </section>
+</section>
+
+<section class="workflow-footer">
+  <div><span class="eyebrow">PRODUCTION PIPELINE</span><h2>خط إنتاج، وليس مجرد قالب.</h2></div>
+  <div class="workflow-steps"><span><i>01</i> الفكرة والسيناريو</span><b>→</b><span><i>02</i> المشاهد والأنيميشن</span><b>→</b><span><i>03</i> الصوت والمونتاج</span><b>→</b><span><i>04</i> التصدير</span></div>
+</section>
+<footer class="studio-footer"><span>AI بالعربي · Creative Studio</span><span>اصنع شيئاً يستحق أن يُشاهَد.</span><a href="index.html">الرئيسية ↗</a></footer>
+</main>
+<script src="studio.js"></script>
+</body></html>
