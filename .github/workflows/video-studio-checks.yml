@@ -1,0 +1,53 @@
+name: Validate private video studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "video-api/**"
+      - ".github/workflows/video-studio-checks.yml"
+  pull_request:
+    paths:
+      - "video-api/**"
+      - ".github/workflows/video-studio-checks.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        working-directory: video-api
+        run: |
+          node --check server.js
+          node --check public/app.js
+      - name: Verify UI element references
+        working-directory: video-api
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("public/index.html", "utf8");
+          const app = fs.readFileSync("public/app.js", "utf8");
+          const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+          const appIds = new Set([...app.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]));
+          const missing = [...appIds].filter(id => !htmlIds.has(id));
+          if (missing.length) {
+            console.error("Missing HTML IDs referenced by app.js:", missing.join(", "));
+            process.exit(1);
+          }
+          if (app.includes("unitRate") || app.includes("updateEstimate")) {
+            console.error("Unsupported estimated cost calculation is still present.");
+            process.exit(1);
+          }
+          const server = fs.readFileSync("server.js", "utf8");
+          if (server.includes('audio: "native"')) {
+            console.error("Unsupported audio setting is still present in the Kling payload.");
+            process.exit(1);
+          }
+          console.log("UI references and request settings look consistent.");
+          NODE
