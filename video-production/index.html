@@ -3,14 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Noto Sans Arabic";
+        src: url("assets/fonts/NotoSansArabic-Bold.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 700 900;
+        font-display: block;
+      }
       :root {
         --ground: #071728;
         --ink: #f8f5ed;
         --cyan: #68d3ee;
         --gold: #f2bd53;
-        --font-display: "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+        --font-display: "Noto Sans Arabic", sans-serif;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body {
@@ -24,12 +30,6 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-        color: var(--ink);
         background:
           radial-gradient(circle at 22% 22%, rgba(104,211,238,.22), transparent 32%),
           radial-gradient(circle at 80% 78%, rgba(183,139,80,.16), transparent 30%),
@@ -37,50 +37,65 @@
       }
       .orbit {
         position: absolute;
-        width: 760px;
-        height: 760px;
+        width: 820px;
+        height: 820px;
+        left: 130px;
+        top: 230px;
         border: 2px solid rgba(104,211,238,.3);
         border-radius: 50%;
-        top: 270px;
-        left: 160px;
       }
       .orbit.two {
-        width: 940px;
-        height: 940px;
-        top: 180px;
-        left: 70px;
+        width: 1010px;
+        height: 1010px;
+        left: 35px;
+        top: 135px;
         border-color: rgba(104,211,238,.13);
       }
       .brand {
-        width: 640px;
-        height: auto;
-        margin-bottom: 80px;
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        left: 260px;
+        top: 355px;
         filter: drop-shadow(0 12px 42px rgba(0,0,0,.3));
       }
       h1 {
+        position: absolute;
+        top: 1110px;
+        left: 70px;
+        width: 940px;
         color: var(--ink);
-        font-size: 92px;
+        font-family: var(--font-display);
+        font-size: 82px;
         font-weight: 800;
+        line-height: 1.35;
         text-align: center;
-        line-height: 1.3;
-        letter-spacing: -2px;
       }
       .sub {
-        margin-top: 28px;
-        color: var(--cyan);
-        font-size: 40px;
-        font-weight: 600;
+        position: absolute;
+        top: 1320px;
+        left: 0;
+        width: 1080px;
+        color: var(--gold);
+        font-family: var(--font-display);
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1.5;
         text-align: center;
       }
       .tag {
         position: absolute;
-        bottom: 250px;
+        left: 50%;
+        bottom: 220px;
+        transform: translateX(-50%);
         padding: 18px 34px;
         border: 2px solid rgba(104,211,238,.6);
         border-radius: 999px;
-        color: var(--gold);
-        font-size: 26px;
-        letter-spacing: 2px;
+        color: var(--ink);
+        font-size: 30px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        white-space: nowrap;
       }
     </style>
   </head>
@@ -93,15 +108,12 @@
       <p class="sub clip" id="subtitle" data-start="0" data-duration="10" data-track-index="3">بالعربي، خطوة بخطوة</p>
       <div class="tag clip" id="tag" data-start="0" data-duration="10" data-track-index="4">AI EXPLAINED · IN ARABIC</div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#orbit-one", { scale: .72, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "power3.out" }, 0);
-      tl.fromTo("#orbit-two", { scale: .8, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.45, ease: "power2.out" }, .12);
-      tl.fromTo("#brand", { y: 70, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: .85, ease: "back.out(1.35)" }, .3);
-      tl.fromTo("#title", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "power3.out" }, .9);
-      tl.fromTo("#subtitle", { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: .65, ease: "power2.out" }, 1.35);
-      tl.fromTo("#tag", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power2.out" }, 1.9);
+      tl.to("#orbit-one", { rotation: 360, duration: 10, ease: "none" }, 0);
+      tl.to("#orbit-two", { rotation: -360, duration: 10, ease: "none" }, 0);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
