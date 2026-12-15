@@ -1,0 +1,8 @@
+node_modules/
+.hyperframes/
+.media/
+renders/
+out.mp4
+*.log
+__pycache__/
+.venv/
