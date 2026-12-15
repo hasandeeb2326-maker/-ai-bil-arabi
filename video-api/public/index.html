@@ -71,9 +71,19 @@
           </div>
 
           <label class="field-label" for="promptInput">وصف الفيديو</label>
-          <textarea id="promptInput" maxlength="2500" rows="6" placeholder="مثال: لقطة سينمائية لمدينة بيروت عند الغروب، انعكاس الأضواء على الشارع بعد المطر، حركة كاميرا بطيئة للأمام، تفاصيل واقعية وإضاءة ذهبية..." required></textarea>
-          <div class="field-foot"><span>اكتب المشهد والحركة والإضاءة وحركة الكاميرا.</span><span id="promptCount">0 / 2500</span></div>
+          <textarea id="promptInput" maxlength="4000" rows="6" placeholder="مثال: لقطة سينمائية لمدينة بيروت عند الغروب، انعكاس الأضواء على الشارع بعد المطر، حركة كاميرا بطيئة للأمام، تفاصيل واقعية وإضاءة ذهبية..." required></textarea>
+          <div class="field-foot"><span>اكتب المشهد والحركة والإضاءة وحركة الكاميرا.</span><span id="promptCount">0 / 4000</span></div>
 
+          <div class="idea-library">
+            <div class="idea-library-head"><b>قوالب إخراج إبداعية</b><small>اختر نقطة بداية، ثم خصّص الوصف</small></div>
+            <div class="idea-chips">
+              <button type="button" class="idea-chip" data-idea="مشهد سينمائي قصير يروي قصة مدينة تستيقظ قبل شروق الشمس، تفاصيل واقعية، حركة بشرية طبيعية، وتدرّج بصري من الهدوء إلى الحيوية.">قصة سينمائية</button>
+              <button type="button" class="idea-chip" data-idea="فيديو موشن غرافيك احترافي يشرح فكرة تقنية معقدة ببساطة، أشكال هندسية نظيفة، انتقالات سلسة، عناوين بصرية واضحة ومساحات متوازنة.">موشن غرافيك</button>
+              <button type="button" class="idea-chip" data-idea="إعلان بصري فاخر لمنتج مبتكر، لقطات قريبة للتفاصيل والخامات، إضاءة استوديو دقيقة، حركة كاميرا ناعمة وإحساس إعلاني راقٍ.">إعلان فاخر</button>
+              <button type="button" class="idea-chip" data-idea="مشهد أنيميشن ثنائي الأبعاد بأسلوب مرسوم يدوياً، شخصيات متناسقة، ألوان مدروسة، حركة سلسة وتعبيرات واضحة، مع خلفية غنية بالتفاصيل.">أنيميشن 2D</button>
+              <button type="button" class="idea-chip" data-idea="لقطة وثائقية واقعية للطبيعة، تفاصيل دقيقة، حركة كاميرا هادئة، ضوء طبيعي وأصوات بيئية متزامنة.">وثائقي قصير</button>
+            </div>
+          </div>
           <div id="imageUploadWrap" class="image-upload" hidden>
             <input id="imageInput" type="file" accept="image/png,image/jpeg">
             <div id="imagePreview" class="image-preview"><span>＋</span><b>أضف صورة البداية</b><small>JPG أو PNG · حتى 15MB</small></div>
@@ -81,17 +91,23 @@
           </div>
 
           <div class="settings-grid">
-            <div><label class="field-label" for="durationInput">مدة الفيديو</label><select id="durationInput"><option value="5" selected>5 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="15">15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option></select></div>
-            <div><label class="field-label" for="resolutionInput">الجودة</label><select id="resolutionInput"><option value="720p" selected>HD · 720p</option><option value="1080p">Full HD · 1080p</option></select></div>
-            <div id="ratioWrap"><label class="field-label" for="ratioInput">مقاس الفيديو</label><select id="ratioInput"><option value="9:16" selected>عمودي · 9:16</option><option value="16:9">أفقي · 16:9</option><option value="1:1">مربع · 1:1</option><option value="21:9">سينمائي · 21:9</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></div>
+            <div><label class="field-label" for="durationInput">مدة الفيديو</label><select id="durationInput"><option value="5">5 ثوانٍ</option><option value="10" selected>10 ثوانٍ</option><option value="15">15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option></select></div>
+            <div><label class="field-label" for="resolutionInput">الجودة</label><select id="resolutionInput"><option value="720p">HD · 720p</option><option value="1080p" selected>Full HD · 1080p</option><option value="4k">Ultra HD · 4K</option></select></div>
+            <div id="ratioWrap"><label class="field-label" for="ratioInput">مقاس الفيديو</label><select id="ratioInput"><option value="9:16" selected>عمودي · 9:16</option><option value="16:9">أفقي · 16:9</option><option value="1:1">مربع · 1:1</option><option value="21:9">سينمائي · 21:9</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="adaptive">تلقائي</option></select></div>
+            <div><label class="field-label" for="dynamicRangeInput">النطاق اللوني</label><select id="dynamicRangeInput"><option value="sdr" selected>SDR عادي</option><option value="hdr">HDR واسع</option></select></div>
           </div>
-
+          <div class="creative-grid">
+            <div><label class="field-label" for="styleInput">الأسلوب البصري</label><select id="styleInput"><option value="cinematic">سينمائي واقعي</option><option value="motion">موشن غرافيك احترافي</option><option value="2d">أنيميشن ثنائي الأبعاد</option><option value="anime">أسلوب أنمي</option><option value="documentary">وثائقي واقعي</option><option value="advert">إعلان تجاري فاخر</option></select></div>
+            <div><label class="field-label" for="cameraInput">حركة الكاميرا</label><select id="cameraInput"><option value="push">اقتراب سينمائي بطيء</option><option value="tracking">تتبّع ناعم للموضوع</option><option value="orbit">دوران حول المشهد</option><option value="aerial">لقطة جوية واسعة</option><option value="locked">كاميرا ثابتة</option></select></div>
+            <div><label class="field-label" for="lightingInput">الإضاءة</label><select id="lightingInput"><option value="golden">ذهبية دافئة</option><option value="soft">ناعمة طبيعية</option><option value="dramatic">درامية سينمائية</option><option value="neon">نيون ليلي</option><option value="studio">استوديو نظيف</option></select></div>
+            <div><label class="field-label" for="audioInput">توجيه الصوت</label><select id="audioInput"><option value="ambient">أصوات بيئية ومؤثرات</option><option value="cinematic">موسيقى ومؤثرات سينمائية</option><option value="arabicvoice">تعليق عربي منطوق</option><option value="dialogue">حوار طبيعي</option><option value="mute">بدون توجيه صوتي خاص</option></select></div>
+          </div>
           <div class="estimate">
             <div><span>تقدير استهلاك الرصيد</span><b id="estimateUnits">حوالي 5 وحدات</b></div>
             <small>التقدير يعتمد على المدة والدقة. قد تختلف الفاتورة حسب إعدادات المزود.</small>
           </div>
           <button id="generateBtn" class="primary-button generate-button" type="button"><span>✦ ابدأ توليد الفيديو</span><b>←</b></button>
-          <p class="cost-warning">تنبيه: كل عملية توليد تستهلك رصيداً من حساب مزود الفيديو. راجع التقدير قبل البدء.</p>
+          <p class="cost-warning">كل عملية توليد تستهلك وحدات من حساب Kling. التقدير إرشادي؛ راجع رصيد الحساب قبل بدء أي عملية.</p>
           <p id="generatorMessage" class="message" role="status"></p>
         </section>
 
@@ -109,7 +125,11 @@
             <video id="resultVideo" controls playsinline hidden></video>
             <a id="downloadLink" class="download-link" hidden target="_blank" rel="noopener">فتح الفيديو الناتج ↗</a>
           </div>
-          <div class="result-foot"><span><i></i> اتصال مباشر بمحرك Kling</span><span>مخرجات الفيديو مؤقتة لدى المزود؛ احفظها عند اكتمالها.</span></div>
+          <div class="history-block">
+            <div class="history-heading"><b>آخر مشاريعك</b><small>السجل على هذا الجهاز والمتصفح فقط</small></div>
+            <div id="projectHistory" class="project-history"><p class="history-empty">ستظهر المشاريع التي تبدأها من هذا الجهاز هنا.</p></div>
+          </div>
+          <div class="result-foot"><span><i></i> اتصال مباشر بمحرك Kling 4.0 Omni</span><span>مخرجات الفيديو مؤقتة لدى المزود؛ احفظها عند اكتمالها.</span></div>
         </section>
       </div>
 

@@ -201,51 +201,52 @@ async function handle(req, res) {
     if (!requireOwner(req, res)) return;
     const body = await readJson(req);
     const prompt = String(body.prompt || "").trim();
-    if (prompt.length < 8 || prompt.length > 2500) {
-      return sendJson(res, 400, { error: "اكتب وصفاً من 8 إلى 2500 حرف." });
+    if (prompt.length < 8 || prompt.length > 4000) {
+      return sendJson(res, 400, { error: "اكتب وصفاً من 8 إلى 4000 حرف." });
     }
 
-    const duration = Number(body.duration || 5);
-    const resolution = String(body.resolution || "720p");
+    const duration = Number(body.duration || 10);
+    const resolution = String(body.resolution || "1080p");
+    const dynamicRange = String(body.dynamicRange || "sdr");
     const aspectRatio = String(body.aspectRatio || "9:16");
-    const allowedRatios = ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4"];
+    const allowedRatios = ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4", "adaptive"];
 
     if (!Number.isInteger(duration) || duration < 3 || duration > 30) {
       return sendJson(res, 400, { error: "المدة يجب أن تكون بين 3 و30 ثانية." });
     }
-    if (!["720p", "1080p"].includes(resolution)) {
+    if (!["720p", "1080p", "4k"].includes(resolution)) {
       return sendJson(res, 400, { error: "الدقة المختارة غير مدعومة." });
     }
+    if (!["sdr", "hdr"].includes(dynamicRange) || (dynamicRange === "hdr" && resolution === "720p")) {
+      return sendJson(res, 400, { error: "HDR متاح فقط بدقة 1080p أو 4K." });
+    }
+    if (!allowedRatios.includes(aspectRatio)) {
+      return sendJson(res, 400, { error: "مقاس الفيديو غير مدعوم." });
+    }
 
-    let endpoint;
-    let payload;
-
+    const contents = [{ type: "prompt", text: prompt }];
     if (body.imageData) {
       const imageData = String(body.imageData);
       const match = imageData.match(/^data:(image\/(?:png|jpeg));base64,([A-Za-z0-9+/=]+)$/);
       if (!match || imageData.length > 21 * 1024 * 1024) {
-        return sendJson(res, 400, { error: "ارفع صورة JPG أو PNG بحجم أقل من 15MB." });
+        return sendJson(res, 400, { error: "ارفع صورة JPG أو PNG أصغر من 15MB." });
       }
-      endpoint = "/image-to-video/kling-4.0";
-      payload = {
-        contents: [
-          { type: "prompt", text: prompt },
-          { type: "first_frame", url: imageData }
-        ],
-        settings: { duration, resolution },
-        options: { watermark_info: { enabled: false } }
-      };
-    } else {
-      if (!allowedRatios.includes(aspectRatio)) {
-        return sendJson(res, 400, { error: "مقاس الفيديو غير مدعوم." });
-      }
-      endpoint = "/text-to-video/kling-4.0";
-      payload = {
-        prompt,
-        settings: { duration, resolution, aspect_ratio: aspectRatio },
-        options: { watermark_info: { enabled: false } }
-      };
+      contents.push({ type: "first_frame", url: imageData, id: "start_frame" });
     }
+
+    const endpoint = "/omni-video/kling-4.0";
+    const settings = {
+      duration,
+      resolution,
+      dynamic_range: dynamicRange,
+      audio: "native"
+    };
+    if (!body.imageData) settings.aspect_ratio = aspectRatio;
+    const payload = {
+      contents,
+      settings,
+      options: { watermark_info: { enabled: false } }
+    };
 
     const result = await callKling(endpoint, {
       method: "POST",
@@ -255,7 +256,7 @@ async function handle(req, res) {
       taskId: result.data && result.data.id,
       status: result.data && result.data.status || "submitted",
       requestId: result.request_id || null,
-      estimatedUnits: duration * (resolution === "1080p" ? 1.5 : 1)
+      estimatedUnits: duration * ((resolution === "4k" ? 3.5 : resolution === "1080p" ? 1.5 : 1) + (dynamicRange === "hdr" ? (resolution === "4k" ? 0.5 : 0.3) : 0))
     });
   }
 
