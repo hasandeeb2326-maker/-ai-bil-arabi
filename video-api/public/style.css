@@ -41,3 +41,6 @@
 .platform-shortcuts a:hover{background:#d8b77e1b;border-color:#d8b77e99}
 .social-note{border-top:1px solid #ffffff12;margin:16px 0 0;padding-top:12px;color:#7f8da0}
 @media(max-width:640px){.prompt-tools{align-items:stretch;flex-direction:column}.prompt-tools .secondary-button{width:100%}.social-panel{padding:16px}.social-grid{grid-template-columns:1fr}.caption-builder{grid-template-columns:1fr}.compact-button{width:100%}}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
