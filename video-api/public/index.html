@@ -76,12 +76,18 @@
 
           <div class="idea-library">
             <div class="idea-library-head"><b>قوالب إخراج إبداعية</b><small>اختر نقطة بداية، ثم خصّص الوصف</small></div>
+            <div class="prompt-tools"><input id="promptSearch" type="search" placeholder="ابحث عن فكرة: إعلان، قصة، منتج، طبيعة..."><button id="randomPromptBtn" type="button" class="secondary-button">✦ اقترح فكرة عشوائية</button></div>
             <div class="idea-chips">
               <button type="button" class="idea-chip" data-idea="مشهد سينمائي قصير يروي قصة مدينة تستيقظ قبل شروق الشمس، تفاصيل واقعية، حركة بشرية طبيعية، وتدرّج بصري من الهدوء إلى الحيوية.">قصة سينمائية</button>
               <button type="button" class="idea-chip" data-idea="فيديو موشن غرافيك احترافي يشرح فكرة تقنية معقدة ببساطة، أشكال هندسية نظيفة، انتقالات سلسة، عناوين بصرية واضحة ومساحات متوازنة.">موشن غرافيك</button>
               <button type="button" class="idea-chip" data-idea="إعلان بصري فاخر لمنتج مبتكر، لقطات قريبة للتفاصيل والخامات، إضاءة استوديو دقيقة، حركة كاميرا ناعمة وإحساس إعلاني راقٍ.">إعلان فاخر</button>
               <button type="button" class="idea-chip" data-idea="مشهد أنيميشن ثنائي الأبعاد بأسلوب مرسوم يدوياً، شخصيات متناسقة، ألوان مدروسة، حركة سلسة وتعبيرات واضحة، مع خلفية غنية بالتفاصيل.">أنيميشن 2D</button>
               <button type="button" class="idea-chip" data-idea="لقطة وثائقية واقعية للطبيعة، تفاصيل دقيقة، حركة كاميرا هادئة، ضوء طبيعي وأصوات بيئية متزامنة.">وثائقي قصير</button>
+              <button type="button" class="idea-chip" data-idea="إعلان قصير لمنتج قهوة مختصة: حبوب قهوة تتحرك ببطء، بخار ناعم، صب القهوة بلقطة قريبة، إضاءة صباحية دافئة، تصوير ماكرو واقعي، نهاية أنيقة تبرز المنتج.">إعلان قهوة</button>
+              <button type="button" class="idea-chip" data-idea="فيديو سينمائي لرحلة عبر لبنان: جبال خضراء وساحل البحر وقرى حجرية، انتقالات انسيابية، ضوء شروق طبيعي، تفاصيل واقعية وألوان غنية.">رحلة في لبنان</button>
+              <button type="button" class="idea-chip" data-idea="فيديو عمودي سريع لمنتج تقني جديد، افتتاحية جذابة، لقطات قريبة للتفاصيل، انتقالات نظيفة، إضاءة استوديو، نهاية قوية مناسبة لـ Reels وShorts.">إعلان منتج عمودي</button>
+              <button type="button" class="idea-chip" data-idea="مشهد خيالي سينمائي لمدينة مستقبلية وقت الغروب، مركبات طائرة بعيدة وأضواء ناعمة، حركة كاميرا انسيابية، تفاصيل عالية مع تكوين متوازن.">مدينة مستقبلية</button>
+              <button type="button" class="idea-chip" data-idea="فيديو تعليمي بصري مبسط يشرح فكرة علمية في مشهد واحد، عناصر توضيحية واضحة، حركة متدرجة، خلفية نظيفة، إضاءة متوازنة وإيقاع هادئ.">شرح تعليمي</button>
             </div>
           </div>
           <div id="imageUploadWrap" class="image-upload" hidden>
@@ -132,6 +138,28 @@
           <div class="result-foot"><span><i></i> اتصال مباشر بمحرك Kling 4.0 Omni</span><span>مخرجات الفيديو مؤقتة لدى المزود؛ احفظها عند اكتمالها.</span></div>
         </section>
       </div>
+
+      <section class="panel social-panel">
+        <div class="panel-head"><div><span class="eyebrow">SOCIAL PUBLISHING DESK</span><h2>مركز التواصل والنشر</h2></div><span class="step-badge">02 — SHARE</span></div>
+        <p class="social-intro">جهّز وصف الفيديو والهاشتاغات واحفظ روابط حساباتك. النشر المباشر التلقائي يحتاج ربطاً رسمياً وموافقة من كل منصة.</p>
+        <div class="social-grid">
+          <label><span>Instagram</span><input id="instagramUrl" type="url" placeholder="رابط حساب Instagram"></label>
+          <label><span>TikTok</span><input id="tiktokUrl" type="url" placeholder="رابط حساب TikTok"></label>
+          <label><span>YouTube</span><input id="youtubeUrl" type="url" placeholder="رابط قناة YouTube"></label>
+        </div>
+        <div class="social-actions"><button id="saveSocialBtn" class="secondary-button" type="button">حفظ روابط حساباتي</button><span id="socialSaveMessage" class="social-save-message"></span></div>
+        <div class="caption-builder">
+          <div><label class="field-label" for="socialCaption">وصف المنشور</label><textarea id="socialCaption" rows="3" placeholder="اكتب وصفاً مناسباً للفيديو..."></textarea></div>
+          <div><label class="field-label" for="socialHashtags">الهاشتاغات</label><input id="socialHashtags" type="text" value="#AIبالعربي #ذكاء_اصطناعي #فيديو"></div>
+        </div>
+        <div class="social-actions"><button id="makeCaptionBtn" class="secondary-button" type="button">إنشاء وصف من فكرة الفيديو</button><button id="copyCaptionBtn" class="primary-button compact-button" type="button">نسخ الوصف والهاشتاغات</button></div>
+        <div class="platform-shortcuts">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">فتح Instagram ↗</a>
+          <a href="https://www.tiktok.com/upload" target="_blank" rel="noopener">رفع على TikTok ↗</a>
+          <a href="https://studio.youtube.com/" target="_blank" rel="noopener">YouTube Studio ↗</a>
+        </div>
+        <p class="social-note">حالياً هذا القسم يحضّر المحتوى ويفتح صفحات النشر الرسمية؛ لا ينشر وحده ولا يطلب كلمة مرور حساباتك. سنضيف النشر الآلي الحقيقي بعد تحديد المنصات وربط واجهاتها الرسمية.</p>
+      </section>
 
       <section class="workflow">
         <div><span class="eyebrow">YOUR PRODUCTION FLOW</span><h2>من الفكرة إلى اللقطة.</h2></div>
