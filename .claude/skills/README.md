@@ -18,3 +18,16 @@ Source: [Motion Graphics Skill Pack](https://github.com/charlie947/motion-graphi
 The `motion-effects` skill includes its required `references/effects.md` recipes.
 
 These skills are now committed to this repository. To use them on a computer, clone or pull the repository, open its root folder in Claude Code, and start a fresh session. Project-local skill files are not installed into a computer merely by being on GitHub.
+
+
+## AI بالعربي orchestration
+
+- `ai-arabi-episode` — coordinates research, script, motion, narration, captions, viewer resources, rendering and QA for a full episode.
+
+## Official HyperFrames core skills
+
+Install on the computer running Claude Code with the repository's installer. The official core set is `hyperframes`, `hyperframes-cli`, and `media-use`.
+
+See [the setup guide](../../docs/CLAUDE-CODE-SETUP.md) and [video-production guide](../../video-production/README.md).
+
+Skills are instructions for the coding agent, not a video renderer by themselves. HyperFrames and local dependencies must be installed and checked on the computer. Do not use paid APIs, cloud rendering, or publishing without explicit approval.
