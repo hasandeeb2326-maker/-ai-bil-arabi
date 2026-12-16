@@ -57,4 +57,8 @@ No upload, scheduling, auto-commenting or publishing. Prepare drafts and resourc
 
 ## Professional Claude Code video tools research
 
-A reviewed shortlist of complementary GitHub tools, licensing notes, setup requirements and the recommended stack decision is maintained in [`CLAUDE-VIDEO-TOOLS-RESEARCH.md`](CLAUDE-VIDEO-TOOLS-RESEARCH.md). Keep HyperFrames as the default engine; do not install overlapping toolchains blindly.
+- [`CLAUDE-VIDEO-TOOLS-RESEARCH.md`](CLAUDE-VIDEO-TOOLS-RESEARCH.md): reviewed GitHub shortlist and trade-offs.
+- [`VIDEO-FACTORY-ARCHITECTURE.md`](VIDEO-FACTORY-ARCHITECTURE.md): selected production architecture and each tool's responsibility.
+- Windows setup: run `./scripts/install-video-skills.ps1` from the repository root on the PC. This installs optional skills only after prerequisites and a confirmation prompt. It does not render or publish.
+
+Keep HyperFrames as the single default engine. The explainer and motion-direction skills guide storytelling/design; the editing pack supplies FFmpeg finishing and QA playbooks. Do not follow overlapping Remotion/MoviePy routes for this project.
