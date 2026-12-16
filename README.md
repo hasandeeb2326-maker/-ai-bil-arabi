@@ -16,7 +16,17 @@
 - Remotion خيار ثانوي لمشاهد React فقط.
 - yt-dlp أداة اختيارية للمواد التي يملك الفريق حق استخدامها فقط.
 
-راجع [دليل محرك الفيديو](video-production/README.md) و[مهارة إنتاج AI بالعربي](.agents/skills/ai-arabi-video-production/SKILL.md). لا يوجد نشر تلقائي للفيديوهات.
+راجع [دليل محرك الفيديو](video-production/README.md)، و[دليل الأدوات والمهارات](docs/AI-TOOLS-AND-SKILLS.md)، و[مهارة الإنتاج الأساسية](.agents/skills/ai-arabi-video-production/SKILL.md).
+
+### مهارات AI بالعربي
+- [البحث والتحقق من المعلومات](.agents/skills/ai-arabi-research/SKILL.md)
+- [كتابة السكريبت والستوري بورد](.agents/skills/ai-arabi-script-storyboard/SKILL.md)
+- [تصميم الموشن جرافيك](.agents/skills/ai-arabi-motion-design/SKILL.md)
+- [الصوت والترجمة العربية](.agents/skills/ai-arabi-arabic-audio/SKILL.md)
+- [فحص جودة الفيديو](.agents/skills/ai-arabi-video-qa/SKILL.md)
+- [روابط موارد التعليقات والردود](.agents/skills/ai-arabi-comment-resource/SKILL.md)
+
+لا يوجد نشر تلقائي للفيديوهات. كل حلقة تمر بمراجعة قبل إضافتها إلى مكتبة الموسم.
 
 ## استوديو الفيديو الخاص
 تمت إضافة خدمة مستقلة باسم **AI بالعربي — Private Video Studio**:
@@ -51,5 +61,8 @@ npm start
 تفعيل RLS موجود على الجداول، والمحتوى المنشور فقط يظهر للزوار.
 صور المقالات تحفظ في bucket باسم `article-images`.
 
-## أمان
-المفتاح الموجود في `config.js` هو Publishable key مخصص للواجهة الأمامية، وليس مفتاحاً سرياً. لا تضع أبداً service role key أو كلمات مرور أو مفاتيح مزود الفيديو داخل ملفات الموقع.
+## أمان وتكلفة
+- المهارات المضافة هي تعليمات للمساعد وليست محركات توليد مستقلة.
+- الأدوات المحلية قد تحتاج تثبيتاً وموارد جهاز وتنزيل نماذج.
+- لا تستخدم أي API مدفوع أو رصيد أو خدمة سحابية مدفوعة دون موافقة صريحة.
+- المفتاح الموجود في `config.js` هو Publishable key مخصص للواجهة الأمامية، وليس مفتاحاً سرياً. لا تضع أبداً service role key أو كلمات مرور أو مفاتيح مزود الفيديو داخل ملفات الموقع.
