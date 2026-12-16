@@ -54,3 +54,7 @@ For local transcription, follow the faster-whisper project instructions and choo
 
 ## Publishing policy
 No upload, scheduling, auto-commenting or publishing. Prepare drafts and resource links only. Publishing requires the user's explicit approval for the exact video and platform.
+
+## Professional Claude Code video tools research
+
+A reviewed shortlist of complementary GitHub tools, licensing notes, setup requirements and the recommended stack decision is maintained in [`CLAUDE-VIDEO-TOOLS-RESEARCH.md`](CLAUDE-VIDEO-TOOLS-RESEARCH.md). Keep HyperFrames as the default engine; do not install overlapping toolchains blindly.
