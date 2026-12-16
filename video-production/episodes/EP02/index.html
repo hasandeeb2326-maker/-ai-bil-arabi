@@ -13,7 +13,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 #root:before{content:"";position:absolute;inset:0;opacity:.14;background-image:radial-gradient(rgba(255,255,255,.32) .8px,transparent .8px);background-size:34px 34px}
 .ambient{position:absolute;border:1px solid rgba(107,215,232,.14);border-radius:50%;width:940px;height:940px;left:70px;top:480px}
 .ambient:after{content:"";position:absolute;inset:60px;border:1px solid rgba(242,191,104,.12);border-radius:50%}
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}\n#s1{opacity:1;visibility:visible}
 .kicker{position:absolute;top:170px;left:100px;width:880px;text-align:center;color:var(--cyan);font-size:28px;font-weight:700;letter-spacing:2px}
 .headline{position:absolute;top:280px;left:80px;width:920px;text-align:center;color:var(--ink);font-size:76px;line-height:1.4;font-weight:900}
 .subline{position:absolute;top:510px;left:110px;width:860px;text-align:center;color:var(--muted);font-size:34px;line-height:1.7;font-weight:500}
@@ -153,7 +153,7 @@ const leave=(sel,start)=>tl.to(sel,{y:-35,autoAlpha:0,duration:.35,ease:"power2.
 show("#s1",0,6);show("#s2",6,10);show("#s3",16,11);show("#s4",27,11);show("#s5",38,11);show("#s6",49,9);show("#s7",58,7);
 tl.fromTo("#hook-card",{y:110,scale:.82,rotation:-3,autoAlpha:0},{y:0,scale:1,rotation:0,autoAlpha:1,duration:1.1,ease:"back.out(1.4)"},.45);
 tl.fromTo(".orbit-node",{scale:0,autoAlpha:0},{scale:1,autoAlpha:1,stagger:.12,duration:.55,ease:"back.out(2)"},1.35);
-tl.fromTo("#s1 .headline",{y:70,autoAlpha:0},{y:0,autoAlpha:1,duration:.75,ease:"power3.out"},.1);
+
 tl.fromTo("#s1 .subline",{y:35,autoAlpha:0},{y:0,autoAlpha:1,duration:.6},.75);
 tl.fromTo("#cap1",{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.4},4.7);
 tl.fromTo("#s2 .headline",{y:55,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},6.15);
