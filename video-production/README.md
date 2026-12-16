@@ -126,3 +126,14 @@ npx skills add remotion-dev/skills
 راجع شروط الترخيص الحالية قبل إدخاله في مشروع تجاري أو مشاركته ضمن فريق أكبر. إذا لم نحتج React، نبقى على HyperFrames لتجنب تكرار الأدوات.
 
 **FFmpeg وffprobe** أدوات نظام وليست خدمة مدفوعة أو API؛ يجب أن يكونا مثبتين ومتاحين في PATH قبل الرندر.
+
+
+## Advanced Claude video-production skills
+
+The project-local `.claude/skills/` now includes eight specialist skills from the MIT-licensed `qiyascc/ai-skills` repository: motion story direction, reference reverse engineering, motion rendering, sound design, Reels editing, music supervision, retention analysis and autonomous render QA. See [the skill index](../.claude/skills/PROFESSIONAL-VIDEO-SKILLS.md).
+
+### Sound design in EP02
+
+The cloud workflow generates original UI sound effects with the project's `motion-sound-design/scripts/sfx.py`, based on a timed cue sheet at `episodes/EP02/audio/cues.json`. The resulting `audio/sfx.wav` is a separate audio layer under the voice track. It does not download external SFX or use a paid sound API. Music stays optional until a current licence is verified.
+
+`scripts/generate_ep02_sfx.py` runs this pipeline automatically in GitHub Actions. The helper requires Python `numpy` and `scipy`, plus FFmpeg.
