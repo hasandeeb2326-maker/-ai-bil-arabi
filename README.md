@@ -34,6 +34,8 @@
 - [تصميم الموشن جرافيك](.agents/skills/ai-arabi-motion-design/SKILL.md)
 - [الصوت والترجمة العربية](.agents/skills/ai-arabi-arabic-audio/SKILL.md)
 - [فحص جودة الفيديو](.agents/skills/ai-arabi-video-qa/SKILL.md)
+- [Human Craft: إزالة النمط الآلي من السكريبت والصورة والصوت والمونتاج](.agents/skills/ai-arabi-human-craft/SKILL.md)
+- [Unslop: تحسين واجهة الاستوديو](.claude/skills/unslop/SKILL.md)
 - [روابط موارد التعليقات والردود](.agents/skills/ai-arabi-comment-resource/SKILL.md)
 
 لا يوجد نشر تلقائي للفيديوهات. كل حلقة تمر بمراجعة قبل إضافتها إلى مكتبة الموسم.
