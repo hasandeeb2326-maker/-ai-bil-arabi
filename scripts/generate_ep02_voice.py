@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "video-production" / "episodes" / "EP02"
 SCRIPT = ROOT / "SCRIPT.md"
 AUDIO = ROOT / "audio"
 AUDIO.mkdir(parents=True, exist_ok=True)
@@ -49,4 +49,10 @@ probe = subprocess.run(
 duration = float(probe.stdout.strip())
 print(f"Generated Arabic Jordanian draft voice: {duration:.2f}s")
 if duration > 65.0:
-    print("WARNING: narration exceeds the 65s visual plan; render will preserve full audio only if scene timing is extended.")
+    factor = duration / 64.5
+    if factor > 1.5:
+        raise SystemExit("Narration is too long to fit the current visual timeline naturally.")
+    temp = AUDIO / "voiceover-fitted.mp3"
+    subprocess.run(["ffmpeg", "-y", "-i", str(out), "-filter:a", f"atempo={factor:.5f}", str(temp)], check=True)
+    temp.replace(out)
+    print(f"Adjusted narration speed slightly to fit the 65s scene plan (factor {factor:.3f}).")
