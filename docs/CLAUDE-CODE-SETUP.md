@@ -6,7 +6,7 @@ This repository now includes project-local Claude Code skills for making motion-
 
 Claude Code discovers project skills from `.claude/skills/<skill-name>/SKILL.md`.
 
-The following eight skills are committed in this repository:
+The following eight third-party skills are committed in this repository:
 - `brand-intake` — creates the visual brand and motion guide.
 - `motion-brief-writer` — turns an idea into a precise animation brief.
 - `reference-to-motion` — analyzes a reference video's pacing and transitions.
@@ -15,6 +15,8 @@ The following eight skills are committed in this repository:
 - `reel-export` — prepares vertical 9:16 exports.
 - `animated-chart` — animates data without changing supplied values.
 - `title-sequence-3d` — creates cinematic opening sequences.
+
+A ninth project-specific orchestration skill, `/ai-arabi-episode`, coordinates the complete Arabic episode workflow, from research and script through HyperFrames rendering and QA. Root `CLAUDE.md` provides the standing channel rules.
 
 Their files are in `.claude/skills/`. The original Motion Graphics Skill Pack MIT license is included in the same folder. The `motion-effects` skill's reference recipes are included too.
 
@@ -29,33 +31,44 @@ The channel's own workflow skills remain in `.agents/skills/` as project documen
 
 Because these are project-local skills, Claude Code can discover them when you open this repository. Committing them to GitHub does not install them on a computer that has not cloned or pulled the repository.
 
-## 3. Add the official HyperFrames skills
+## 3. Install the official HyperFrames core skills
 
-HyperFrames provides the video-rendering workflow and its own core skills. From the root of this video project, run:
+The recommended core set is three skills: `hyperframes`, `hyperframes-cli`, and `media-use`.
+
+On Windows, from the repository root, run:
+
+```powershell
+./scripts/install-hyperframes-skills.ps1
+```
+
+On macOS/Linux:
+
+```bash
+bash scripts/install-hyperframes-skills.sh
+```
+
+When the interactive installer opens:
+1. Select **Claude Code**.
+2. Select **Core Skills**.
+
+The scripts then run `npx hyperframes skills check` and `npx hyperframes doctor` to report skill and local dependency status. Close and reopen Claude Code in this repository after installation.
+
+Manual installation alternative:
 
 ```bash
 npx skills add heygen-com/hyperframes
-```
-
-Choose **Core Skills** in the installer. Then restart Claude Code and ask it to use `/hyperframes` when creating or rendering a video.
-
-To refresh the core skills later:
-
-```bash
-npx hyperframes skills update
-```
-
-To check the installation:
-
-```bash
 npx hyperframes skills check
+npx hyperframes doctor
 ```
 
 Official guide: https://github.com/heygen-com/hyperframes/blob/main/docs/guides/skills.mdx
 
+Optional HyperFrames skills can be added when a specific episode needs them, for example `style-sampling`, `reverse-any-video`, or `slideshow`. They are not required for the normal core workflow.
+
 ## 4. Suggested workflow for an AI بالعربي episode
 
 1. `/brand-intake` once, if the project does not yet have approved `brand.md` and `MOTION.md`.
+0. `/ai-arabi-episode` to coordinate the complete episode workflow.
 2. `/ai-arabi-research` — verify facts and source links.
 3. `/ai-arabi-script-storyboard` — write the Arabic script and timed scenes.
 4. `/vox-explainer` plus `/motion-effects` — build the explainer and its motion graphics.
