@@ -55,6 +55,8 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Generate Arabic draft narration
+        env:
+          SHIHAB_API_KEY: ${{ secrets.SHIHAB_API_KEY }}
         run: |
           python -m pip install --disable-pip-version-check edge-tts numpy scipy
           python "$GITHUB_WORKSPACE/scripts/generate_ep02_voice.py"
