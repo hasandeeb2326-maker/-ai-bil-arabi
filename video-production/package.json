@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "npx --yes hyperframes@0.10.46 preview",
     "check": "npx --yes hyperframes@0.10.46 check --json",
-    "render": "npx --yes hyperframes@0.10.46 render"
+    "render": "npx --yes hyperframes@0.10.46 render",
+    "skills:check": "npx --yes hyperframes@0.10.46 skills check",
+    "doctor": "npx --yes hyperframes@0.10.46 doctor"
   }
 }
