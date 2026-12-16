@@ -1,0 +1,85 @@
+name: Render AI بالعربي EP02
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "video-production/episodes/EP02/**"
+      - "scripts/generate_ep02_voice.py"
+      - ".github/workflows/render-ep02.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-arabi-ep02-render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: video-production/episodes/EP02
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+
+      - name: Install Python and FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+
+      - name: Install project packages
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Arabic draft narration
+        run: |
+          python -m pip install --disable-pip-version-check edge-tts
+          python "$GITHUB_WORKSPACE/scripts/generate_ep02_voice.py"
+
+      - name: Validate HyperFrames project
+        run: npm run check
+
+      - name: Render MP4
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/studio-assets"
+          npx --yes hyperframes@0.10.46 render --output "$GITHUB_WORKSPACE/studio-assets/AI_AlArabi_EP02_Preview.mp4" --fps 30 --quality standard
+
+      - name: Verify output
+        run: |
+          test -s "$GITHUB_WORKSPACE/studio-assets/AI_AlArabi_EP02_Preview.mp4"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$GITHUB_WORKSPACE/studio-assets/AI_AlArabi_EP02_Preview.mp4"
+          ffmpeg -v error -i "$GITHUB_WORKSPACE/studio-assets/AI_AlArabi_EP02_Preview.mp4" -f null -
+
+      - name: Save workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-AlArabi-EP02-Preview
+          path: studio-assets/AI_AlArabi_EP02_Preview.mp4
+          retention-days: 3
+
+      - name: Publish preview file to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ep02-preview
+          name: AI بالعربي — EP02 Preview
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: studio-assets/AI_AlArabi_EP02_Preview.mp4
+          body: |
+            مسودة معاينة للحلقة الثانية من AI بالعربي.
+            ليست منشورة على منصات التواصل.
