@@ -3,7 +3,7 @@
 
 This uses Microsoft's online Edge speech endpoint through the community
 edge-tts package. It is not a guaranteed service/API and may change.
-The selected voice is Jordanian Arabic, not a native Palestinian voice.
+The selected voice is Lebanese Arabic, not a native Palestinian voice.
 """
 from pathlib import Path
 import re
