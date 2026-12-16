@@ -16,7 +16,13 @@
 - Remotion خيار ثانوي لمشاهد React فقط.
 - yt-dlp أداة اختيارية للمواد التي يملك الفريق حق استخدامها فقط.
 
-راجع [دليل محرك الفيديو](video-production/README.md)، و[دليل الأدوات والمهارات](docs/AI-TOOLS-AND-SKILLS.md)، و[دليل Claude Code وتثبيت المهارات](docs/CLAUDE-CODE-SETUP.md)، و[مهارة الإنتاج الأساسية](.agents/skills/ai-arabi-video-production/SKILL.md).
+راجع [دليل محرك الفيديو](video-production/README.md)، و[دليل الأدوات والمهارات](docs/AI-TOOLS-AND-SKILLS.md)، و[دليل تثبيت مهارات Claude Code](docs/CLAUDE-CODE-SETUP.md)، و[تعليمات Claude Code](CLAUDE.md)، و[مهارة إنتاج الحلقة الكاملة](.claude/skills/ai-arabi-episode/SKILL.md).
+
+### مهارات تصنيع الفيديو داخل Claude Code
+- [منسّق إنتاج الحلقة الكاملة](.claude/skills/ai-arabi-episode/SKILL.md)
+- [مهارات الموشن والشرح والفيديو](.claude/skills/README.md)
+- [مثبّت HyperFrames لويندوز](scripts/install-hyperframes-skills.ps1)
+- [مثبّت HyperFrames لـ macOS/Linux](scripts/install-hyperframes-skills.sh)
 
 ### مهارات AI بالعربي
 - [البحث والتحقق من المعلومات](.agents/skills/ai-arabi-research/SKILL.md)
