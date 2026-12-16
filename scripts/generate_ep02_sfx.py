@@ -84,11 +84,11 @@ def main():
         length = min(duration(path), 3.5, total - t)
         if length <= 0.04:
             continue
-        volume = float(cue.get("volume", 0.18))
+        volume = float(cue.get("volume", 0.52))
         if original in ("thud", "impact", "reveal"):
-            volume = min(volume, 0.24)
+            volume = min(volume, 0.62)
         elif original in ("tick", "click", "key"):
-            volume = min(volume, 0.12)
+            volume = min(volume, 0.32)
         delay = round(t * 1000)
         inputs.extend(["-i", str(path)])
         n = len([x for x in filters if x.startswith("[s")])
