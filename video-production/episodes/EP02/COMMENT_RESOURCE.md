@@ -9,7 +9,7 @@
 - The page explains that free plans have limits and can change by region/time.
 
 ## CTA in the episode
-"إذا بدك تبدأ بأدوات مفيدة، اكتب «أدوات» بالتعليقات، ورابط قائمة البداية بالوصف."
+"إذا بدك تبدأ بأدوات مفيدة، اكتب «أدوات» بالتعليقات، وقائمة أدوات البداية (أضف الرابط فقط بعد التحقق من الصفحة العامة)."
 
 ## Pinned comment / reply
 "هاي قائمة البداية 👇
