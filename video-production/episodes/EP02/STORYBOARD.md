@@ -14,7 +14,7 @@
 | 27–38 | ChatGPT | One distinct building/card inside the city lights up; chat bubbles type in, response appears. Use original generic UI, not copied product UI. | ChatGPT = مساعد محادثة |
 | 38–49 | Comparison | Split-screen: umbrella/city on left, ChatGPT node on right; animate many AI nodes with only one ChatGPT label. | كل ChatGPT يعتمد على AI — مش العكس |
 | 49–58 | Caution | Response card gets a subtle “تحقّق” stamp; two source cards appear beside it. Avoid alarming imagery. | راجع المعلومات المهمة |
-| 58–65 | CTA / End card | Branded end card with logo asset, gentle motion, comment bubble with keyword. Social icons only if approved brand assets are in repo. | اكتب «أدوات» بالتعليقات |
+| 58–65 | CTA / End card | Branded end card with logo asset, gentle motion, comment bubble with keyword, then a clean link cue for the prepared resources page. Social icons only if approved brand assets are in repo. | اكتب «أدوات» بالتعليقات • الرابط بالوصف |
 
 ## Animation implementation notes
 - Animate each scene with a single clear visual idea. Keep the focal point in the central 70% of the frame.
