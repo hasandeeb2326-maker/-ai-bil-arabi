@@ -40,6 +40,8 @@
 ```bash
 npm run doctor
 npm run check
+# Optional deeper craft report (may include non-blocking visual warnings)
+npm run fullcheck
 npm run dev
 ```
 
