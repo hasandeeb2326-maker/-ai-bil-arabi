@@ -15,7 +15,7 @@ Use this skill for end-to-end episode production. Read the repository root `CLAU
 - Do not invent facts, statistics, sources, product features, voice accents or resource URLs.
 - Use only original, public-domain, user-owned or properly licensed media. Record the source and licence.
 - Use the real channel logo from the project, not a redraw.
-- The free Edge TTS fallback currently uses a Lebanese Arabic voice, not Palestinian. Do not mislabel it. A genuine Palestinian accent requires a recording by a willing Palestinian speaker or a voice explicitly verified as such.
+- The current no-key Edge TTS fallback uses a Lebanese Arabic voice, not Palestinian. Do not mislabel it. A genuine Palestinian accent requires a recording by a willing Palestinian speaker or a voice explicitly verified as such. Never speed up narration unnaturally to force a fixed timeline; revise scene timing or shorten the script.
 - Do not place passwords, API keys or other secrets in the repository, a video, the browser or a log.
 
 ## Specialist skills
