@@ -5,6 +5,7 @@
 ## الموقع
 - الصفحة الرئيسية: `index.html`
 - صفحة المقالات: `article.html`
+- صفحة موارد أدوات الذكاء الاصطناعي: `resources.html`
 - لوحة المحتوى: `admin.html`
 - الاستوديو الخاص لتوليد الفيديوهات: https://ai-bil-arabi-video-studio.onrender.com/
 
