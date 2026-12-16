@@ -1,0 +1,155 @@
+{
+  "duration": 65,
+  "sr": 48000,
+  "lufs": -14,
+  "true_peak": -5,
+  "seed": 22,
+  "library": "sfx_lib",
+  "duck": {
+    "db": -8,
+    "ms": 60,
+    "band": [
+      2000,
+      8000
+    ],
+    "types": [
+      "tick",
+      "click",
+      "key"
+    ]
+  },
+  "cues": [
+    {
+      "t": 0.48,
+      "type": "whoosh",
+      "desc": "Chat card entrance"
+    },
+    {
+      "t": 1.42,
+      "type": "pop",
+      "desc": "Orbit nodes appear"
+    },
+    {
+      "t": 6.15,
+      "type": "whoosh",
+      "desc": "Transition to AI definition"
+    },
+    {
+      "t": 7.2,
+      "type": "tick",
+      "desc": "First definition row"
+    },
+    {
+      "t": 7.52,
+      "type": "tick",
+      "desc": "Second definition row"
+    },
+    {
+      "t": 7.84,
+      "type": "tick",
+      "desc": "Third definition row"
+    },
+    {
+      "t": 16.15,
+      "type": "whoosh",
+      "desc": "City metaphor reveal"
+    },
+    {
+      "t": 17.3,
+      "type": "pop",
+      "desc": "First city district"
+    },
+    {
+      "t": 17.55,
+      "type": "pop",
+      "desc": "Second city district"
+    },
+    {
+      "t": 17.8,
+      "type": "pop",
+      "desc": "Third city district"
+    },
+    {
+      "t": 18.05,
+      "type": "pop",
+      "desc": "Fourth city district"
+    },
+    {
+      "t": 27.1,
+      "type": "whoosh",
+      "desc": "ChatGPT section transition"
+    },
+    {
+      "t": 28.12,
+      "type": "thud",
+      "desc": "ChatGPT card lands"
+    },
+    {
+      "t": 30.2,
+      "type": "key",
+      "desc": "Typing cue"
+    },
+    {
+      "t": 30.48,
+      "type": "key",
+      "desc": "Typing cue"
+    },
+    {
+      "t": 30.76,
+      "type": "key",
+      "desc": "Typing cue"
+    },
+    {
+      "t": 38.12,
+      "type": "whoosh",
+      "desc": "Comparison scene transition"
+    },
+    {
+      "t": 39.15,
+      "type": "swish",
+      "desc": "AI card slides in"
+    },
+    {
+      "t": 39.15,
+      "type": "swish",
+      "desc": "ChatGPT card slides in",
+      "db": -2
+    },
+    {
+      "t": 40.25,
+      "type": "pop",
+      "desc": "Comparison nodes appear"
+    },
+    {
+      "t": 49.1,
+      "type": "whoosh",
+      "desc": "Verification section transition"
+    },
+    {
+      "t": 50.12,
+      "type": "thud",
+      "desc": "Check panel lands",
+      "db": -2
+    },
+    {
+      "t": 50.75,
+      "type": "chime",
+      "desc": "Verification mark"
+    },
+    {
+      "t": 58.12,
+      "type": "shine",
+      "desc": "Logo reveal"
+    },
+    {
+      "t": 60.28,
+      "type": "pop",
+      "desc": "Comment CTA appears"
+    },
+    {
+      "t": 61.1,
+      "type": "tick",
+      "desc": "CTA pulse"
+    }
+  ]
+}
