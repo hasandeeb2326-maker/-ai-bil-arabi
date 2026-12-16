@@ -47,7 +47,7 @@ probe = subprocess.run(
     check=True, capture_output=True, text=True,
 )
 duration = float(probe.stdout.strip())
-print(f"Generated Arabic Jordanian draft voice: {duration:.2f}s")
+print(f"Generated Arabic Lebanese draft voice: {duration:.2f}s")
 if duration > 66.0:
     factor = duration / 65.0
     if factor > 1.08:
