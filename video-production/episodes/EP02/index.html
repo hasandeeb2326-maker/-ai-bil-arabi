@@ -70,6 +70,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="65" data-width="1080" data-height="1920">
 <div class="ambient clip" data-start="0" data-duration="65" data-track-index="0"></div>
+<div id="opening-poster" class="clip opening-poster" data-start="0" data-duration="0.8" data-track-index="9">ChatGPT مش هو<br><span class="accent">الذكاء الاصطناعي كله!</span></div>
 <audio id="voiceover" src="./audio/voiceover.mp3" data-start="0" data-duration="65" data-track-index="8" data-volume="1"></audio>
 
 <section class="scene clip" id="s1" data-start="0" data-duration="6" data-track-index="1">
@@ -151,6 +152,7 @@ const show=(id,start,duration)=>{const el=document.querySelector(id);tl.set(el,{
 const enter=(sel,from,start,dur=.7)=>tl.fromTo(sel,from,{y:0,x:0,scale:1,autoAlpha:1,ease:"power3.out",duration:dur},start);
 const leave=(sel,start)=>tl.to(sel,{y:-35,autoAlpha:0,duration:.35,ease:"power2.in"},start);
 show("#s1",0,6);show("#s2",6,10);show("#s3",16,11);show("#s4",27,11);show("#s5",38,11);show("#s6",49,9);show("#s7",58,7);
+tl.to("#opening-poster",{autoAlpha:0,duration:.25,ease:"power1.out"},.65);
 tl.fromTo("#hook-card",{y:110,scale:.82,rotation:-3,autoAlpha:0},{y:0,scale:1,rotation:0,autoAlpha:1,duration:1.1,ease:"back.out(1.4)"},.45);
 tl.fromTo(".orbit-node",{scale:0,autoAlpha:0},{scale:1,autoAlpha:1,stagger:.12,duration:.55,ease:"back.out(2)"},1.35);
 
