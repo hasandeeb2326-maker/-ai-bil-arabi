@@ -31,6 +31,7 @@ Read and follow:
 Use primary or authoritative sources for factual claims. Draft a strong first-3-second hook, clear colloquial Arabic explanation, one practical example, concise conclusion and useful CTA. Attach source links to factual claims.
 
 ### 3. Design and build
+For an existing episode folder with its own `hyperframes.json` and `package.json` (currently EP02), run HyperFrames commands from that episode folder. Do not assume the root `video-production/index.html` is the active episode composition.
 Read and follow:
 - `.agents/skills/ai-arabi-motion-design/SKILL.md`
 - `.claude/skills/vox-explainer/SKILL.md`
