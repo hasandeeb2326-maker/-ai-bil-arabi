@@ -11,6 +11,7 @@ Installed in the project-local Claude Code skill directory: `.claude/skills/`.
 | `motion-effects` | Build reusable motion graphics and animated transitions |
 | `reel-export` | Export clean vertical 9:16 social video |
 | `animated-chart` | Animate data while preserving exact values |
+| `unslop` | Audit and refine the studio UI to remove generic AI-looking design patterns, while preserving useful behavior |
 | `sound-effects` | Recorded CC0 SFX, event timing, licence notes and measured audio mix |
 | `motion-broll` | Build word-synced motion B-roll from narration |
 | `explainer-engaging` | Continuous-shot visual storytelling |
@@ -40,3 +41,9 @@ Skills are instructions for the coding agent, not a video renderer by themselves
 ## Professional production skills
 
 See [PROFESSIONAL-VIDEO-SKILLS.md](PROFESSIONAL-VIDEO-SKILLS.md). The added Qiyas CC skill pack provides advanced sound design, reference breakdown, motion directing/rendering, Reels editing, music supervision, retention checks and render QA. Its source MIT licence is included as `THIRD-PARTY-LICENSE-QIYAS-AI-SKILLS.txt`.
+
+
+## Craft and quality gates
+
+- Project-local UI skill: [`unslop`](unslop/SKILL.md), adapted with attribution to Damir Sokolovsky's CC BY 4.0 project.
+- Video craft companion: [AI بالعربي Human Craft](../../.agents/skills/ai-arabi-human-craft/SKILL.md) for natural scripts, purposeful visuals, narration, sound, editing and final QA. This is a separate project skill, not the upstream Unslop UI skill.

@@ -7,8 +7,9 @@ This repository is the production workspace for the Arabic educational channel *
 For a complete episode request, start with the project skill `/ai-arabi-episode`. It coordinates the workflow below and reads the specialized skills.
 1. Read `video-production/README.md`.
 2. Read the relevant skill in `.claude/skills/`. For a full explainer, use `brand-intake` (only if brand files do not exist), `vox-explainer`, and `motion-effects`; use `reference-to-motion` when the user supplies a reference video. If installed, also use `explainer-video` for story structure and `motion-director` for motion language/layout/sound; HyperFrames remains the only default renderer.
-3. Read the matching project skill in `.agents/skills/` for research, Arabic audio, caption QA, and comment resources.
-4. Read `brand.md` and `MOTION.md` if present. Never invent brand colours, logo details, facts, statistics, sources, or resource URLs.
+3. Read the matching project skill in `.agents/skills/` for research, Arabic audio, caption QA, comment resources, and `ai-arabi-human-craft` for the anti-generic video review.
+4. For studio interface work, use `.claude/skills/unslop/SKILL.md` and preserve the existing product behavior and brand.
+5. Read `brand.md` and `MOTION.md` if present. Never invent brand colours, logo details, facts, statistics, sources, or resource URLs.
 
 ## Default channel format
 - Arabic educational explainers about AI and practical tools.

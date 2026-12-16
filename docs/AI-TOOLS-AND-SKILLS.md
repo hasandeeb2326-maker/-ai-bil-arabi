@@ -12,6 +12,10 @@ This is the curated, free-first production stack for the channel. It is a guide,
 7. QA: inspect beginning, middle, CTA and end; listen to the full narration; verify captions, links, duration and decode.
 8. Archive: save MP4, project source, SRT, resource link, source/licence notes and QA report.
 
+## Craft and anti-generic quality skills
+- [Unslop UI skill](../.claude/skills/unslop/SKILL.md) — product-specific interface craft, spacing, color, typography, layout, details and motion. Adapted with attribution to Damir Sokolovsky's CC BY 4.0 project: https://github.com/heydamir/unslop.
+- [AI بالعربي Human Craft](../.agents/skills/ai-arabi-human-craft/SKILL.md) — separate project checklist for natural Arabic scripts, purposeful visuals, narration, sound design, editing and final video QA. The upstream Unslop project is UI-focused; it is not a video generator or voice engine.
+
 ## Recommended open-source tools
 | Need | Tool | Official source | Notes |
 |---|---|---|---|
