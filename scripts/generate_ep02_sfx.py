@@ -91,7 +91,7 @@ def main():
             volume = min(volume, 0.32)
         delay = round(t * 1000)
         inputs.extend(["-i", str(path)])
-        n = len([x for x in filters if x.startswith("[s")])
+        n = len(filters)
         filters.append(
             f"[{n}:a]atrim=0:{length:.3f},asetpts=PTS-STARTPTS,"
             f"afade=t=out:st={max(0.01,length*0.72):.3f}:d={max(0.02,length*0.28):.3f},"
