@@ -13,7 +13,11 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
   throw "npm is missing. Repair the Node.js installation and reopen PowerShell."
 }
 
-Write-Host "Node: $(node --version)"
+const nodeVersion = [version]((node -p "process.versions.node").Trim())
+if ($nodeVersion -lt [version]"22.19.0") {
+  throw "Node.js 22.19+ is required. Current version: $nodeVersion"
+}
+Write-Host "Node: $nodeVersion"
 Write-Host "npm:  $(npm --version)"
 Write-Host ""
 Write-Host "In the installer, select Claude Code, then choose Core Skills."
