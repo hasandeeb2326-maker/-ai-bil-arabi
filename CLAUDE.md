@@ -6,7 +6,7 @@ This repository is the production workspace for the Arabic educational channel *
 
 For a complete episode request, start with the project skill `/ai-arabi-episode`. It coordinates the workflow below and reads the specialized skills.
 1. Read `video-production/README.md`.
-2. Read the relevant skill in `.claude/skills/`. For a full explainer, use `brand-intake` (only if brand files do not exist), `vox-explainer`, and `motion-effects`; use `reference-to-motion` when the user supplies a reference video.
+2. Read the relevant skill in `.claude/skills/`. For a full explainer, use `brand-intake` (only if brand files do not exist), `vox-explainer`, and `motion-effects`; use `reference-to-motion` when the user supplies a reference video. If installed, also use `explainer-video` for story structure and `motion-director` for motion language/layout/sound; HyperFrames remains the only default renderer.
 3. Read the matching project skill in `.agents/skills/` for research, Arabic audio, caption QA, and comment resources.
 4. Read `brand.md` and `MOTION.md` if present. Never invent brand colours, logo details, facts, statistics, sources, or resource URLs.
 
@@ -19,6 +19,7 @@ For a complete episode request, start with the project skill `/ai-arabi-episode`
 - Keep narration audible above music and effects. Do not claim a synthetic voice has a specific regional accent unless verified.
 
 ## Production workflow
+Before a full episode, consult `docs/VIDEO-FACTORY-ARCHITECTURE.md` for the selected tool stack and division of labour. Optional external skills are not present on a computer until the user runs `scripts/install-video-skills.ps1` there.
 1. Research and verify factual claims from reliable sources.
 2. Write the script and storyboard with exact timings.
 3. Build scenes with HyperFrames/local HTML, SVG, CSS, GSAP, or existing project tools.
