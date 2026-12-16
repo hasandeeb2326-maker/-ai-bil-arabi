@@ -31,3 +31,8 @@ Install on the computer running Claude Code with the repository's installer. The
 See [the setup guide](../../docs/CLAUDE-CODE-SETUP.md) and [video-production guide](../../video-production/README.md).
 
 Skills are instructions for the coding agent, not a video renderer by themselves. HyperFrames and local dependencies must be installed and checked on the computer. Do not use paid APIs, cloud rendering, or publishing without explicit approval.
+
+
+## Professional production skills
+
+See [PROFESSIONAL-VIDEO-SKILLS.md](PROFESSIONAL-VIDEO-SKILLS.md). The added Qiyas CC skill pack provides advanced sound design, reference breakdown, motion directing/rendering, Reels editing, music supervision, retention checks and render QA. Its source MIT licence is included as `THIRD-PARTY-LICENSE-QIYAS-AI-SKILLS.txt`.
