@@ -11,6 +11,10 @@ Installed in the project-local Claude Code skill directory: `.claude/skills/`.
 | `motion-effects` | Build reusable motion graphics and animated transitions |
 | `reel-export` | Export clean vertical 9:16 social video |
 | `animated-chart` | Animate data while preserving exact values |
+| `sound-effects` | Recorded CC0 SFX, event timing, licence notes and measured audio mix |
+| `motion-broll` | Build word-synced motion B-roll from narration |
+| `explainer-engaging` | Continuous-shot visual storytelling |
+| `explainer-high-energy` | Beat-led kinetic titles and transitions |
 | `title-sequence-3d` | Create cinematic title/opening sequences |
 
 Source: [Motion Graphics Skill Pack](https://github.com/charlie947/motion-graphics-skills) by Charlie Hills. The original MIT license is included in this folder.
