@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=1080,height=1920">
 <title>EP02 — ما الفرق بين الذكاء الاصطناعي وChatGPT؟</title>
 <style>
-@font-face{font-family:NotoArabic;src:url("../../assets/fonts/NotoSansArabic.ttf") format("truetype");font-weight:100 900;font-display:block}
-:root{--bg:#081522;--paper:#f4f0e7;--muted:#a9bbc7;--cyan:#6bd7e8;--gold:#f2bf68;--ink:#f9f6ef;--panel:#10283a;--line:rgba(180,220,232,.22);--font:"NotoArabic",sans-serif}
+
+:root{--bg:#081522;--paper:#f4f0e7;--muted:#a9bbc7;--cyan:#6bd7e8;--gold:#f2bf68;--ink:#f9f6ef;--panel:#10283a;--line:rgba(180,220,232,.22);--font:"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:var(--font)}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#17394a 0%,transparent 48%),linear-gradient(155deg,#07131f,#0c2433 58%,#102c3b)}
@@ -148,11 +148,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 <script>
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
-const show=(id,start,duration)=>{const el=document.querySelector(id);tl.set(el,{autoAlpha:1},start);tl.set(el,{autoAlpha:0},start+duration-.18)};
 const enter=(sel,from,start,dur=.7)=>tl.fromTo(sel,from,{y:0,x:0,scale:1,autoAlpha:1,ease:"power3.out",duration:dur},start);
 const leave=(sel,start)=>tl.to(sel,{y:-35,autoAlpha:0,duration:.35,ease:"power2.in"},start);
-show("#s1",0,6);show("#s2",6,10);show("#s3",16,11);show("#s4",27,11);show("#s5",38,11);show("#s6",49,9);show("#s7",58,7);
-tl.to("#opening-poster",{autoAlpha:0,duration:.25,ease:"power1.out"},.65);
 tl.fromTo("#hook-card",{y:110,scale:.82,rotation:-3,autoAlpha:0},{y:0,scale:1,rotation:0,autoAlpha:1,duration:1.1,ease:"back.out(1.4)"},.45);
 tl.fromTo(".orbit-node",{scale:0,autoAlpha:0},{scale:1,autoAlpha:1,stagger:.12,duration:.55,ease:"back.out(2)"},1.35);
 
