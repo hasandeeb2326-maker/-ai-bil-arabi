@@ -50,10 +50,10 @@ bash scripts/install-hyperframes-skills.sh
 
 بعد التثبيت، أغلق Claude Code وافتحه مجدداً من مجلد المستودع، ثم اطلب منه استخدام `/hyperframes`.
 
-فحوصات التثبيت:
+فحوصات التثبيت (من مجلد `video-production/`):
 ```bash
-npx hyperframes skills check
-npx hyperframes doctor
+npm run skills:check
+npm run doctor
 ```
 
 مهارات إضافية اختيارية، عند الحاجة فقط:
