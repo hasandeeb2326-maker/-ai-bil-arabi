@@ -18,6 +18,8 @@ Use this skill for end-to-end episode production. Read the repository root `CLAU
 
 ## Workflow
 
+Before a full episode, read `docs/VIDEO-FACTORY-ARCHITECTURE.md` for the selected stack and install notes. The optional skills are installed on the user's PC only after they run `scripts/install-video-skills.ps1`; a GitHub commit does not mean the PC is configured.
+
 ### 1. Establish the episode brief
 Identify topic, audience, learning outcome, target duration and CTA. If the user gave a clear topic, proceed with sensible defaults rather than asking a long questionnaire. Default to a 45–75 second vertical explainer.
 
@@ -35,7 +37,7 @@ Read and follow:
 - `.claude/skills/motion-effects/SKILL.md`
 - `.claude/skills/reel-export/SKILL.md`
 
-Use `/hyperframes` for the actual HyperFrames authoring contract and `/hyperframes-cli` for CLI checks and rendering. Use `/media-use` for local/free media handling. If a core skill is unavailable, stop and report that it must be installed; do not improvise HyperFrames syntax.
+Use `/hyperframes` for the actual HyperFrames authoring contract and `/hyperframes-cli` for CLI checks and rendering. Use `/media-use` for local/free media handling. If installed, also read `.claude/skills/explainer-video/SKILL.md` for story structure and `.claude/skills/motion-director/SKILL.md` for layout, typography, continuity and sound direction. These are guidance layers only: HyperFrames remains the renderer, and existing AI بالعربي brand/Arabic rules override generic defaults. If a core HyperFrames skill is unavailable, stop and report that it must be installed; do not improvise HyperFrames syntax.
 
 Default output: 1080×1920, 9:16, 30 fps unless the episode brief or existing project requires another setting. Use 6–10 purposeful scenes, kinetic Arabic typography, clear visual metaphors, consistent channel palette, readable RTL captions, safe margins, purposeful transitions and restrained sound design.
 
@@ -52,7 +54,7 @@ Use the HyperFrames skill's documented workflow:
 3. Generate snapshots and inspect every scene.
 4. Preview the project; render locally only when requested/approved.
 5. Confirm MP4 is non-empty, decode it fully, inspect ffprobe metadata, sample frames, audio and captions.
-6. Read and follow `.agents/skills/ai-arabi-video-qa/SKILL.md`.
+6. Read and follow `.agents/skills/ai-arabi-video-qa/SKILL.md`. If installed, also consult `.claude/skills/video-qa/SKILL.md` for additional technical detectors, `.claude/skills/audio-mixing/SKILL.md` for FFmpeg mix/loudness guidance, and `.claude/skills/captions-subtitles/SKILL.md` for subtitle formats. Use only their relevant FFmpeg/local workflows; do not switch to Remotion or MoviePy.
 
 If local dependencies are missing, report the exact missing item and give the smallest safe setup step. Do not silently switch to paid cloud rendering.
 
