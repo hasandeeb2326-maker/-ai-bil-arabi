@@ -65,7 +65,7 @@ else:
     cmd = [
         sys.executable, "-m", "edge_tts",
         "--voice", "ar-LB-LaylaNeural",
-        "--rate=+10%",
+        "--rate=+0%",
         "--text", narration,
         "--write-media", str(out),
         "--write-subtitles", str(subs),
@@ -84,7 +84,7 @@ duration = float(probe.stdout.strip())
 print(f"Generated narration duration: {duration:.2f}s")
 if duration > 66.0:
     factor = duration / 65.0
-    if factor > 1.08:
+    if factor > 1.03:
         raise SystemExit("Narration is too long. Shorten the script instead of speeding up the voice unnaturally.")
     temp = AUDIO / "voiceover-fitted.mp3"
     subprocess.run(["ffmpeg", "-y", "-i", str(out), "-filter:a", f"atempo={factor:.5f}", str(temp)], check=True)
