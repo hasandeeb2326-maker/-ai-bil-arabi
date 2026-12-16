@@ -32,7 +32,7 @@ out = AUDIO / "voiceover.mp3"
 subs = AUDIO / "voiceover.srt"
 cmd = [
     sys.executable, "-m", "edge_tts",
-    "--voice", "ar-JO-SanaNeural",
+    "--voice", "ar-LB-LaylaNeural",
     "--rate=+10%",
     "--text", narration,
     "--write-media", str(out),
@@ -48,11 +48,11 @@ probe = subprocess.run(
 )
 duration = float(probe.stdout.strip())
 print(f"Generated Arabic Jordanian draft voice: {duration:.2f}s")
-if duration > 65.0:
-    factor = duration / 64.5
-    if factor > 1.5:
-        raise SystemExit("Narration is too long to fit the current visual timeline naturally.")
+if duration > 66.0:
+    factor = duration / 65.0
+    if factor > 1.08:
+        raise SystemExit("Narration is too long. Shorten the script instead of speeding up the voice unnaturally.")
     temp = AUDIO / "voiceover-fitted.mp3"
     subprocess.run(["ffmpeg", "-y", "-i", str(out), "-filter:a", f"atempo={factor:.5f}", str(temp)], check=True)
     temp.replace(out)
-    print(f"Adjusted narration speed slightly to fit the 65s scene plan (factor {factor:.3f}).")
+    print(f"Applied a minimal timing adjustment to fit the 65s scene plan (factor {factor:.3f}).")
