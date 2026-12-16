@@ -76,3 +76,10 @@ npm start
 - الأدوات المحلية قد تحتاج تثبيتاً وموارد جهاز وتنزيل نماذج.
 - لا تستخدم أي API مدفوع أو رصيد أو خدمة سحابية مدفوعة دون موافقة صريحة.
 - المفتاح الموجود في `config.js` هو Publishable key مخصص للواجهة الأمامية، وليس مفتاحاً سرياً. لا تضع أبداً service role key أو كلمات مرور أو مفاتيح مزود الفيديو داخل ملفات الموقع.
+
+
+## AI بالعربي Studio
+
+- Production dashboard: https://ai-bil-arabi.onrender.com/studio.html
+- EP02 cloud render workflow: https://github.com/hasandeeb2326-maker/-ai-bil-arabi/actions/workflows/render-ep02.yml
+- The existing Render static site auto-deploys from `main`. GitHub Actions runs the video render on a free standard runner for this public repository. The preview is published as a prerelease asset after a successful render.
