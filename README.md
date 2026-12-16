@@ -22,7 +22,10 @@
 ### مهارات تصنيع الفيديو داخل Claude Code
 - [منسّق إنتاج الحلقة الكاملة](.claude/skills/ai-arabi-episode/SKILL.md)
 - [مهارات الموشن والشرح والفيديو](.claude/skills/README.md)
+- [تركيبة استوديو إنتاج الفيديو الاحترافي](docs/VIDEO-FACTORY-ARCHITECTURE.md)
+- [بحث ومقارنة مهارات Claude Code للفيديو](docs/CLAUDE-VIDEO-TOOLS-RESEARCH.md)
 - [مثبّت HyperFrames لويندوز](scripts/install-hyperframes-skills.ps1)
+- [مثبّت مهارات الفيديو الإضافية لويندوز](scripts/install-video-skills.ps1)
 - [مثبّت HyperFrames لـ macOS/Linux](scripts/install-hyperframes-skills.sh)
 
 ### مهارات AI بالعربي
