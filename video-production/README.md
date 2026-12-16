@@ -25,22 +25,47 @@ ffprobe -version
 python --version
 ```
 
-## تثبيت مهارات HyperFrames الرسمية
+## تثبيت مهارات Claude Code الرسمية للفيديو
 
-من مجلد المشروع:
+من جذر المستودع افتح PowerShell على Windows وشغّل:
 
-```bash
-npx hyperframes skills update
+```powershell
+./scripts/install-hyperframes-skills.ps1
 ```
 
-هذا يثبت/يحدّث مجموعة المهارات الأساسية. أهمها:
+أو على macOS/Linux:
 
-- `/hyperframes` — قواعد إنشاء الفيديو وتسلسل الإنتاج.
-- `/hyperframes-cli` — أوامر الفحص والمعاينة والرندر.
-- `/hyperframes-registry` — مكتبة الانتقالات والعناوين والكابشنات والـ overlays.
-- `/media-use` — الصوت والصور والوسائط والتفريغ.
+```bash
+bash scripts/install-hyperframes-skills.sh
+```
 
-مصدرها الرسمي: https://github.com/heygen-com/hyperframes
+في شاشة التثبيت:
+1. اختر **Claude Code** كالمساعد.
+2. اختر **Core Skills**.
+
+المجموعة الأساسية الرسمية تتضمن:
+- `/hyperframes` — بناء الفيديو والمشاهد والأنيميشن.
+- `/hyperframes-cli` — فحص المشروع والمعاينة والرندر.
+- `/media-use` — الصور والصوت والفيديو والترجمة والوسائط.
+
+بعد التثبيت، أغلق Claude Code وافتحه مجدداً من مجلد المستودع، ثم اطلب منه استخدام `/hyperframes`.
+
+فحوصات التثبيت:
+```bash
+npx hyperframes skills check
+npx hyperframes doctor
+```
+
+مهارات إضافية اختيارية، عند الحاجة فقط:
+```bash
+npx hyperframes skills update style-sampling
+npx hyperframes skills update reverse-any-video
+npx hyperframes skills update slideshow
+```
+
+المصدر الرسمي: https://github.com/heygen-com/hyperframes/blob/main/docs/guides/skills.mdx
+
+التثبيت يضيف تعليمات المهارات إلى Claude Code؛ لا يعني أن FFmpeg أو Chrome أو بقية متطلبات الرندر مثبتة تلقائياً. سكربت التثبيت يفحص المتطلبات ويعرض النواقص. لا يستخدم Cloud Render أو توليداً مدفوعاً ولا ينشر أي فيديو.
 
 ## تشغيل المشروع
 
